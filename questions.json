@@ -1,0 +1,1499 @@
+[
+ {
+  "id": "DUEL-041",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Perintah print() dalam Python dipakai untuk ...",
+  "options": [
+   "Meminta masukan dari pengguna",
+   "Menampilkan informasi ke layar",
+   "Menyimpan data",
+   "Menghitung hasil",
+   "Menghapus data dari memori"
+  ],
+  "answer": "B",
+  "explanation": "Fungsi print() dipakai untuk menampilkan informasi ke layar.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.684,
+  "closest_bank": "Komentar dalam Python diawali tanda ..."
+ },
+ {
+  "id": "DUEL-042",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Agar Python mengenalinya sebagai teks, kata Budi harus ditulis bagaimana?",
+  "options": [
+   "Di antara tanda kurung biasa",
+   "Di antara tanda kurung siku",
+   "Di antara tanda kutip",
+   "Di antara tanda kurung kurawal",
+   "Diawali tanda pagar"
+  ],
+  "answer": "C",
+  "explanation": "Teks (string) dalam Python ditulis di antara tanda kutip, misalnya \"Budi\".",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.472,
+  "closest_bank": "Perintah untuk menambahkan data di akhir list adalah ..."
+ },
+ {
+  "id": "DUEL-043",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Tanda yang dipakai untuk menulis komentar dalam program Python adalah ...",
+  "options": [
+   "--",
+   "%%",
+   "//",
+   "#",
+   "/*"
+  ],
+  "answer": "D",
+  "explanation": "Komentar dalam Python diawali tanda #.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.613,
+  "closest_bank": "Fungsi yang digunakan untuk menghitung jumlah data dalam list adalah ..."
+ },
+ {
+  "id": "DUEL-044",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Sinta menulis skor = input('Skor: ') kemudian menghitung skor + 10. Supaya penjumlahan itu berjalan, yang harus dilakukan pada skor adalah ...",
+  "options": [
+   "mengubahnya dengan int(skor)",
+   "membiarkannya apa adanya",
+   "mengubahnya dengan str(skor)",
+   "menghapus perintah inputnya"
+  ],
+  "answer": "A",
+  "explanation": "input() menghasilkan teks (string); teks harus diubah ke bilangan dengan int() sebelum bisa dijumlahkan.",
+  "source": "baru (tulis ulang dari paralel)",
+  "max_sim": 0.463,
+  "closest_bank": "Algoritma menghitung rata-rata tiga nilai: (1) Masukkan tiga nilai, (2) Jumlahkan ketiga nilai, (3) "
+ },
+ {
+  "id": "DUEL-045",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Kegunaan variabel dalam program adalah untuk ...",
+  "options": [
+   "Menyimpan data",
+   "Mengulang perintah",
+   "Membuat keputusan",
+   "Menghapus program",
+   "Menampilkan teks"
+  ],
+  "answer": "A",
+  "explanation": "Variabel dipakai untuk menyimpan data agar bisa dipakai lagi.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.529,
+  "closest_bank": "Variabel digunakan untuk ..."
+ },
+ {
+  "id": "DUEL-046",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Pilih nama yang sah untuk sebuah variabel Python dari daftar berikut.",
+  "options": [
+   "nama siswa",
+   "skor_akhir",
+   "kelas-x",
+   "nilai-siswa",
+   "2nilai"
+  ],
+  "answer": "B",
+  "explanation": "Nama variabel boleh memakai huruf, angka (bukan di awal), dan garis bawah, tanpa spasi atau tanda hubung.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.466,
+  "closest_bank": "Kata kunci untuk percabangan dalam Python adalah ..."
+ },
+ {
+  "id": "DUEL-048",
+  "topik": "Python Dasar",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Jika program print(14 % 4) dijalankan, nilai yang muncul di layar adalah ...",
+  "options": [
+   "3.5",
+   "1",
+   "2",
+   "3",
+   "0"
+  ],
+  "answer": "C",
+  "explanation": "14 dibagi 4 bersisa 2, jadi 14 % 4 = 2.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.496,
+  "closest_bank": "Perhatikan program berikut: x = 10 x += 5 print(x) Output yang tampil adalah ..."
+ },
+ {
+  "id": "DUEL-049",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Perintah print(23 // 4) dan print(23 % 4) berturut-turut menampilkan ...",
+  "options": [
+   "5 dan 5",
+   "3 dan 3",
+   "5 dan 4",
+   "5 dan 3",
+   "3 dan 5"
+  ],
+  "answer": "D",
+  "explanation": "23 // 4 = 5 (pembagian bulat) dan 23 % 4 = 3 (sisa pembagian).",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.689,
+  "closest_bank": "Hasil dari print(17 // 5) dan print(17 % 5) berturut-turut adalah ..."
+ },
+ {
+  "id": "DUEL-050",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Agar angka yang diketik pengguna bisa dihitung, penulisannya yang benar adalah ...",
+  "options": [
+   "tinggi = int(\"Tinggi: \")",
+   "tinggi = input(int(\"Tinggi: \"))",
+   "tinggi = input(\"Tinggi: \") + 1",
+   "tinggi = input(\"Tinggi: \")",
+   "tinggi = int(input(\"Tinggi: \"))"
+  ],
+  "answer": "E",
+  "explanation": "input() menghasilkan teks, jadi perlu dibungkus int() agar menjadi bilangan bulat.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.493,
+  "closest_bank": "Pasangkan operator perbandingan berikut dengan artinya yang tepat."
+ },
+ {
+  "id": "DUEL-051",
+  "topik": "Python Dasar",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Jalankan di kepalamu: print(3 + 4 * 2). Angka berapa yang tercetak?",
+  "options": [
+   "11",
+   "20",
+   "10",
+   "9",
+   "14"
+  ],
+  "answer": "A",
+  "explanation": "Perkalian dikerjakan sebelum penjumlahan: 3 + (4 × 2) = 3 + 8 = 11.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.484,
+  "closest_bank": "Program berikut: angka = 1 while angka print(angka) Program tersebut akan ..."
+ },
+ {
+  "id": "DUEL-052",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Program print((3 + 4) * 2) menampilkan bilangan ...",
+  "options": [
+   "11",
+   "14",
+   "24",
+   "10",
+   "12"
+  ],
+  "answer": "B",
+  "explanation": "Tanda kurung dikerjakan dulu: (3 + 4) = 7, lalu 7 × 2 = 14.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.592,
+  "closest_bank": "range(2, 11, 2) menghasilkan angka ..."
+ },
+ {
+  "id": "DUEL-053",
+  "topik": "Python Dasar",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Perhatikan program berikut:\nharga = 20\nharga += 8\nprint(harga)\n\nNilai yang tercetak adalah ...",
+  "options": [
+   "20",
+   "12",
+   "28",
+   "8",
+   "160"
+  ],
+  "answer": "C",
+  "explanation": "harga mula-mula 20, lalu ditambah 8 menjadi 28.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.715,
+  "closest_bank": "Perhatikan program berikut: x = 10 x += 5 print(x) Output yang tampil adalah ..."
+ },
+ {
+  "id": "DUEL-054",
+  "topik": "Python Dasar",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Perintah type(8.25) menghasilkan ...",
+  "options": [
+   "<class 'str'>",
+   "<class 'bool'>",
+   "<class 'list'>",
+   "<class 'float'>",
+   "<class 'int'>"
+  ],
+  "answer": "D",
+  "explanation": "8.25 adalah bilangan desimal, jadi tipenya float.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.613,
+  "closest_bank": "range(2, 11, 2) menghasilkan angka ..."
+ },
+ {
+  "id": "DUEL-055",
+  "topik": "Python Dasar",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Program di bawah ini mencetak tiga baris. Berapa isi baris ketiganya?\np = 14\nq = 4\nprint(p / q)\nprint(p // q)\nprint(p % q)",
+  "options": [
+   "3.5",
+   "3",
+   "3.0",
+   "4",
+   "2"
+  ],
+  "answer": "E",
+  "explanation": "Baris pertama 14 / 4 = 3.5, baris kedua 14 // 4 = 3, dan baris ketiga 14 % 4 = 2.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.428,
+  "closest_bank": "Python membedakan huruf besar dan kecil, sehingga print dan Print dianggap berbeda."
+ },
+ {
+  "id": "DUEL-056",
+  "topik": "Python Dasar",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Dua baris program ini:\nprint(\"7\" + \"4\")\nprint(7 + 4)\nApa yang muncul pada baris pertama dan kedua?",
+  "options": [
+   "74 dan 11",
+   "11 dan 11",
+   "74 dan 74",
+   "47 dan 11",
+   "11 dan 74"
+  ],
+  "answer": "A",
+  "explanation": "\"7\" + \"4\" menggabungkan dua teks menjadi \"74\", sedangkan 7 + 4 = 11.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.576,
+  "closest_bank": "Perhatikan program berikut: print(\"5\" + \"3\") print(5 + 3) Output baris pertama dan baris kedua bertu"
+ },
+ {
+  "id": "DUEL-057",
+  "topik": "Python Dasar",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Program di bawah memakai f-string untuk menampilkan kota dan suhu. Apa yang tercetak?\nkota = \"Mojokerto\"\nsuhu = 28\nprint(f\"Kota: {kota}, Suhu: {suhu}\")",
+  "options": [
+   "Kota: Mojokerto, Suhu: {suhu}",
+   "Kota: Mojokerto, Suhu: 28",
+   "Kota: {kota}, Suhu: {suhu}",
+   "Kota: Mojokerto Suhu: 28",
+   "Terjadi error"
+  ],
+  "answer": "B",
+  "explanation": "f-string mengganti {kota} dengan Mojokerto dan {suhu} dengan 28.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.397,
+  "closest_bank": "Manakah program berikut yang menampilkan angka 1 sampai 5? (Pilih lebih dari satu jawaban yang benar"
+ },
+ {
+  "id": "DUEL-058",
+  "topik": "Python Dasar",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Dalam Python, nama dan Nama dianggap sebagai dua variabel yang sama.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "Salah",
+  "explanation": "Python membedakan huruf besar dan kecil, jadi nama dan Nama adalah dua variabel yang berbeda.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.548,
+  "closest_bank": "Dalam Python, tanda = digunakan untuk membandingkan dua nilai."
+ },
+ {
+  "id": "DUEL-061",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Untuk memeriksa suatu kondisi lalu memilih langkah berikutnya, Python memakai kata kunci ...",
+  "options": [
+   "else",
+   "for",
+   "if",
+   "while",
+   "def"
+  ],
+  "answer": "C",
+  "explanation": "Percabangan dalam Python memakai if, bersama elif dan else.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.431,
+  "closest_bank": "Panah yang kembali ke langkah sebelumnya pada flowchart menandakan ..."
+ },
+ {
+  "id": "DUEL-062",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Tanda apa yang dipakai Python untuk menanyakan 'apakah a sama dengan b'?",
+  "options": [
+   "!=",
+   "<>",
+   "=",
+   "==",
+   "=>"
+  ],
+  "answer": "D",
+  "explanation": "Tanda == membandingkan apakah dua nilai sama; satu tanda = dipakai untuk memberi nilai.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.624,
+  "closest_bank": "Operator yang digunakan untuk membandingkan apakah dua nilai sama adalah ..."
+ },
+ {
+  "id": "DUEL-063",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Tanda apa yang wajib ada di ujung baris if?",
+  "options": [
+   "Titik (.)",
+   "Koma (,)",
+   "Tanda seru (!)",
+   "Titik koma (;)",
+   "Titik dua (:)"
+  ],
+  "answer": "E",
+  "explanation": "Baris if diakhiri titik dua, lalu isi bloknya ditulis menjorok (indentasi).",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.427,
+  "closest_bank": "Apa yang dimaksud dengan berpikir komputasional?"
+ },
+ {
+  "id": "DUEL-064",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Program di bawah memeriksa poin 75 dengan batas lulus 60. Apa yang tercetak?\npoin = 75\nif poin >= 60:\n    print(\"Lulus\")\nelse:\n    print(\"Tidak Lulus\")",
+  "options": [
+   "Lulus",
+   "Tidak Lulus",
+   "Tidak ada output",
+   "Terjadi error",
+   "Lulus dan Tidak Lulus"
+  ],
+  "answer": "A",
+  "explanation": "75 >= 60 bernilai benar, jadi cabang if yang dijalankan dan yang tampil adalah 'Lulus'.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.508,
+  "closest_bank": "Perhatikan program berikut: nilai = 55 if nilai >= 60: print(\"Lulus\") else: print(\"Tidak Lulus\") Out"
+ },
+ {
+  "id": "DUEL-065",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Seorang siswa mendapat poin 45. Program berikut menentukan kelulusannya dengan batas 60:\nif poin >= 60:\n    print(\"Lulus\")\nelse:\n    print(\"Tidak Lulus\")\nApa yang akan tampil di layar?",
+  "options": [
+   "Lulus",
+   "Tidak Lulus",
+   "Terjadi error",
+   "Tidak ada output",
+   "Belum Lulus"
+  ],
+  "answer": "B",
+  "explanation": "45 < 60, jadi kondisi salah dan cabang else yang dijalankan: tampil 'Tidak Lulus'.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.637,
+  "closest_bank": "Perhatikan program berikut: nilai = 80 if nilai >= 60: print(\"Lulus\") else: print(\"Tidak Lulus\") Out"
+ },
+ {
+  "id": "DUEL-066",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Perhatikan program berikut:\nangka = 92\nif angka >= 50:\n    print(\"Cukup\")\nelif angka >= 80:\n    print(\"Baik Sekali\")\n\nOutput yang tampil adalah ...",
+  "options": [
+   "Terjadi error",
+   "Tidak Cukup",
+   "Cukup",
+   "Baik Sekali",
+   "Cukup dan Baik Sekali"
+  ],
+  "answer": "C",
+  "explanation": "Python memeriksa kondisi dari atas; kondisi pertama (92 >= 50) sudah benar, sehingga elif dilewati.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.786,
+  "closest_bank": "Perhatikan program berikut: nilai = 95 if nilai >= 60: print(\"Lulus\") elif nilai >= 90: print(\"Sanga"
+ },
+ {
+  "id": "DUEL-067",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Pada program penentu predikat huruf, kondisi harus disusun bagaimana agar angka 88 tepat mendapat 'B'?",
+  "options": [
+   "Urutan kondisi tidak berpengaruh pada hasil",
+   "Pakai if saja tanpa elif",
+   "Periksa dari angka tengah dulu (80, lalu 90, 70, 60)",
+   "Periksa dari angka terbesar dulu (90, lalu 80, 70, 60)",
+   "Periksa dari angka terkecil dulu (60, lalu 70, 80, 90)"
+  ],
+  "answer": "D",
+  "explanation": "Kondisi diperiksa dari atas; bila 60 diperiksa dulu, angka 88 langsung masuk cabang pertama dan tidak pernah mencapai 80.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.469,
+  "closest_bank": "Agar nilai 95 menampilkan \"Sangat Baik\" pada program predikat nilai, urutan kondisi yang benar adala"
+ },
+ {
+  "id": "DUEL-068",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Sebuah sekolah memakai predikat: 85–100 Istimewa, 75–84 Baik, 65–74 Cukup, di bawah 65 Perlu Bimbingan. Angka 78 termasuk predikat ...",
+  "options": [
+   "Cukup",
+   "Perlu Bimbingan",
+   "Sangat Baik",
+   "Istimewa",
+   "Baik"
+  ],
+  "answer": "E",
+  "explanation": "Angka 78 berada pada rentang 75–84, yaitu Baik.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.646,
+  "closest_bank": "Menurut ketentuan predikat nilai (90-100 Sangat Baik, 80-89 Baik, 70-79 Cukup, di bawah 70 Perlu Bim"
+ },
+ {
+  "id": "DUEL-069",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Menurut ketentuan kelompok belajar (kelompok A untuk usia 6–8, kelompok B untuk usia 9–11, kelompok C untuk usia 12–14, kelompok D untuk usia 15–17), anak berusia 10 tahun masuk kelompok ...",
+  "options": [
+   "Kelompok B",
+   "Kelompok C",
+   "Kelompok D",
+   "Kelompok E",
+   "Kelompok A"
+  ],
+  "answer": "A",
+  "explanation": "Usia 10 berada pada rentang 9–11, yaitu kelompok B.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.42,
+  "closest_bank": "Menurut ketentuan kategori usia (0-5 Balita, 6-12 Anak-anak, 13-17 Remaja, 18 ke atas Dewasa), usia "
+ },
+ {
+  "id": "DUEL-070",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Sebuah tempat parkir memakai tarif berikut: sampai 1 jam Rp3.000; lebih dari 1 sampai 2 jam Rp6.000; lebih dari 2 sampai 4 jam Rp9.000; lebih dari 4 jam Rp15.000. Berapa tarif untuk kendaraan yang parkir selama 3 jam?",
+  "options": [
+   "Rp3.000",
+   "Rp9.000",
+   "Rp15.000",
+   "Rp12.000",
+   "Rp6.000"
+  ],
+  "answer": "B",
+  "explanation": "Parkir 3 jam masuk rentang lebih dari 2 sampai 4 jam, tarifnya Rp9.000.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.746,
+  "closest_bank": "Menurut ketentuan tarif parkir (sampai 1 jam Rp2.000; lebih dari 1 sampai 3 jam Rp5.000; lebih dari "
+ },
+ {
+  "id": "DUEL-071",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Menurut ketentuan kategori suhu udara (di bawah 15 Dingin, 15–24 Sejuk, 25–30 Hangat, di atas 30 Panas), suhu 27 derajat termasuk kategori ...",
+  "options": [
+   "Dingin",
+   "Sejuk",
+   "Hangat",
+   "Panas",
+   "Lembap"
+  ],
+  "answer": "C",
+  "explanation": "Suhu 27 berada pada rentang 25–30, yaitu Hangat.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.603,
+  "closest_bank": "Menurut ketentuan kategori usia (0-5 Balita, 6-12 Anak-anak, 13-17 Remaja, 18 ke atas Dewasa), usia "
+ },
+ {
+  "id": "DUEL-072",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Program di bawah memberi huruf mutu untuk angka 78. Huruf apa yang tercetak?\nangka = 78\nif angka >= 90:\n    print(\"A\")\nelif angka >= 70:\n    print(\"B\")\nelif angka >= 60:\n    print(\"C\")\nelse:\n    print(\"D\")",
+  "options": [
+   "D",
+   "Tidak ada output",
+   "A",
+   "B",
+   "C"
+  ],
+  "answer": "D",
+  "explanation": "78 tidak mencapai 90, tetapi mencapai 70, jadi yang tercetak adalah 'B'.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.544,
+  "closest_bank": "Perhatikan program berikut: nilai = 85 if nilai >= 90: print(\"A\") elif nilai >= 80: print(\"B\") elif "
+ },
+ {
+  "id": "DUEL-073",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Sukar",
+  "stem": "Untuk naik kelas, dua syarat harus dipenuhi sekaligus: rata-rata sekurang-kurangnya 70 dan kehadiran sekurang-kurangnya 75. Raka mendapat rata-rata 65 dengan kehadiran 90. Bagaimana keputusan untuk Raka?",
+  "options": [
+   "Naik kelas",
+   "Tidak dapat ditentukan",
+   "Naik kelas bersyarat",
+   "Mengulang semua mata pelajaran",
+   "Tidak naik kelas"
+  ],
+  "answer": "E",
+  "explanation": "Syarat nilai tidak terpenuhi (65 < 70), jadi Raka tidak naik kelas meskipun kehadirannya cukup.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.56,
+  "closest_bank": "Seorang siswa dinyatakan naik kelas jika nilai rata-rata >= 70 DAN kehadiran >= 75. Dina memiliki ra"
+ },
+ {
+  "id": "DUEL-074",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Program di bawah memeriksa apakah bilangan 12 genap atau ganjil. Apa yang tercetak?\nbil = 12\nif bil % 2 == 0:\n    print(\"Genap\")\nelse:\n    print(\"Ganjil\")",
+  "options": [
+   "Genap",
+   "Terjadi error",
+   "Tidak ada output",
+   "Genap dan Ganjil",
+   "Ganjil"
+  ],
+  "answer": "A",
+  "explanation": "12 habis dibagi 2 (12 % 2 = 0), jadi yang tampil adalah 'Genap'.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.473,
+  "closest_bank": "Perhatikan program berikut: x = 7 if x % 2 == 0: print(\"Genap\") else: print(\"Ganjil\") Output yang ta"
+ },
+ {
+  "id": "DUEL-075",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "PG",
+  "level": "Sukar",
+  "stem": "Program di bawah meminta tinggi badan, lalu membandingkannya dengan 170:\ntinggi = input(\"Tinggi: \")\nif tinggi >= 170:\n    print(\"Tinggi\")\nPengguna mengetik 175. Apa yang terjadi saat program berjalan?",
+  "options": [
+   "Terjadi ValueError",
+   "Terjadi TypeError karena tinggi masih berupa teks",
+   "Menampilkan \"Tinggi\"",
+   "Menampilkan \"Tidak tinggi\"",
+   "Terjadi SyntaxError"
+  ],
+  "answer": "B",
+  "explanation": "input() menghasilkan teks, sedangkan 170 adalah bilangan; membandingkan teks dengan bilangan menimbulkan TypeError.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.477,
+  "closest_bank": "Perhatikan program berikut: umur = input(\"Umur: \") if umur >= 17: print(\"Boleh membuat KTP\") Jika pe"
+ },
+ {
+  "id": "DUEL-076",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Dalam Python, tanda == dipakai untuk memberi nilai ke sebuah variabel.",
+  "options": [
+   "Salah",
+   "Benar"
+  ],
+  "answer": "Salah",
+  "explanation": "Tanda == dipakai untuk membandingkan dua nilai; memberi nilai memakai satu tanda =, misalnya x = 5.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.683,
+  "closest_bank": "Dalam Python, tanda = digunakan untuk membandingkan dua nilai."
+ },
+ {
+  "id": "DUEL-079",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Perulangan yang terus berjalan sampai kondisinya menjadi salah memakai kata kunci ...",
+  "options": [
+   "print",
+   "for",
+   "while",
+   "if",
+   "def"
+  ],
+  "answer": "C",
+  "explanation": "while mengulang perintah selama kondisinya masih benar.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.493,
+  "closest_bank": "Urutan yang benar dalam mengubah suatu masalah menjadi program adalah ..."
+ },
+ {
+  "id": "DUEL-080",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Untuk mengulang setiap isi sebuah list satu per satu, Python memakai kata kunci ...",
+  "options": [
+   "while",
+   "return",
+   "break",
+   "for",
+   "if"
+  ],
+  "answer": "D",
+  "explanation": "for dipakai untuk mengulang isi list atau deret yang jumlahnya sudah diketahui.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.431,
+  "closest_bank": "Perintah untuk menambahkan data di akhir list adalah ..."
+ },
+ {
+  "id": "DUEL-081",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Mudah",
+  "stem": "Jika kita menulis range(2, 7), bilangan apa saja yang akan muncul?",
+  "options": [
+   "2, 3, 4, 5, 6, 7",
+   "1, 2, 3, 4, 5, 6",
+   "2, 3, 4, 5",
+   "0, 1, 2, 3, 4, 5",
+   "2, 3, 4, 5, 6"
+  ],
+  "answer": "E",
+  "explanation": "range(2, 7) mulai dari 2 dan berhenti sebelum 7.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.462,
+  "closest_bank": "Pada bubble sort, pasangan data yang dibandingkan adalah ..."
+ },
+ {
+  "id": "DUEL-082",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Deret angka yang dihasilkan range(3, 13, 3) adalah ...",
+  "options": [
+   "3, 6, 9, 12",
+   "3, 6, 9",
+   "3, 6, 9, 12, 15",
+   "1, 4, 7, 10",
+   "3, 5, 7, 9"
+  ],
+  "answer": "A",
+  "explanation": "range(3, 13, 3) mulai dari 3, meloncat 3, dan berhenti sebelum 13.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.569,
+  "closest_bank": "Pada bubble sort, pasangan data yang dibandingkan adalah ..."
+ },
+ {
+  "id": "DUEL-083",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Jika range(6, 1, -1) diubah menjadi list, isinya adalah ...",
+  "options": [
+   "6, 5, 4, 3",
+   "6, 5, 4, 3, 2",
+   "6, 5, 4, 3, 2, 1",
+   "1, 2, 3, 4, 5, 6",
+   "2, 3, 4, 5, 6"
+  ],
+  "answer": "B",
+  "explanation": "range(6, 1, -1) mulai dari 6, turun 1, dan berhenti sebelum 1.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.519,
+  "closest_bank": "range(2, 11, 2) menghasilkan angka ..."
+ },
+ {
+  "id": "DUEL-084",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Agar perulangan while berjalan dengan benar, tiga hal berikut wajib disiapkan: ...",
+  "options": [
+   "def, parameter, dan return",
+   "Variabel, operator, dan fungsi",
+   "Nilai awal, kondisi, dan perubahan nilai",
+   "Input, proses, dan output",
+   "if, elif, dan else"
+  ],
+  "answer": "C",
+  "explanation": "while membutuhkan nilai awal, kondisi berhenti, dan perubahan nilai agar tidak berputar selamanya.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.443,
+  "closest_bank": "Bentuk algoritma yang ditulis dengan kalimat sehari-hari disebut ..."
+ },
+ {
+  "id": "DUEL-085",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Apa yang terjadi jika program ini dijalankan?\nnilai = 5\nwhile nilai <= 20:\n    print(nilai)",
+  "options": [
+   "Menampilkan pesan error",
+   "Tidak menampilkan apa-apa",
+   "Menampilkan angka 5 sampai 20 lalu berhenti",
+   "Berjalan terus tanpa henti karena nilai tidak pernah berubah",
+   "Berhenti setelah menampilkan angka 20 kali"
+  ],
+  "answer": "D",
+  "explanation": "nilai selalu 5 sehingga kondisi nilai <= 20 selalu benar; tidak ada perubahan nilai di dalam perulangan.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.503,
+  "closest_bank": "Perhatikan program berikut: nilai = 55 if nilai >= 60: print(\"Lulus\") else: print(\"Tidak Lulus\") Out"
+ },
+ {
+  "id": "DUEL-086",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Saat program menemukan perintah break di tengah perulangan, yang terjadi adalah ...",
+  "options": [
+   "Melewati satu putaran perulangan",
+   "Mengulang perulangan dari awal",
+   "Menghentikan seluruh program selamanya",
+   "Melanjutkan ke putaran berikutnya",
+   "Menghentikan perulangan seketika"
+  ],
+  "answer": "E",
+  "explanation": "break langsung keluar dari perulangan yang sedang berjalan.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.544,
+  "closest_bank": "Perhatikan program berikut: x = 10 x += 5 print(x) Output yang tampil adalah ..."
+ },
+ {
+  "id": "DUEL-087",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Dalam sebuah perulangan, continue berfungsi untuk ...",
+  "options": [
+   "Melewati sisa perintah pada putaran ini, lalu lanjut ke putaran berikutnya",
+   "Menghentikan perulangan seketika",
+   "Mengulang perulangan dari awal",
+   "Keluar dari program",
+   "Menghentikan seluruh program selamanya"
+  ],
+  "answer": "A",
+  "explanation": "continue melompati sisa perintah pada putaran ini dan langsung lanjut ke putaran berikutnya.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.543,
+  "closest_bank": "Perintah continue digunakan untuk ..."
+ },
+ {
+  "id": "DUEL-088",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Program di bawah mencetak angka sampai menemui perintah break. Angka apa saja yang tercetak?\nfor angka in range(1, 9):\n    if angka == 6:\n        break\n    print(angka)",
+  "options": [
+   "1, 2, 3, 4, 5, 6, 7",
+   "1, 2, 3, 4, 5",
+   "1, 2, 3, 4, 5, 6",
+   "6, 7, 8",
+   "1 sampai 8"
+  ],
+  "answer": "B",
+  "explanation": "Perulangan berhenti saat angka mencapai 6, sebelum angka 6 sempat dicetak.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.512,
+  "closest_bank": "Perhatikan program berikut: for angka in range(1, 11): if angka == 5: break print(angka) Angka yang "
+ },
+ {
+  "id": "DUEL-089",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Perulangan berikut memakai continue untuk melompati bilangan genap. Bilangan apa saja yang akhirnya tercetak?\nfor angka in range(1, 9):\n    if angka % 2 == 0:\n        continue\n    print(angka)",
+  "options": [
+   "1, 2, 3, 4, 5, 6, 7, 8",
+   "1, 3, 5",
+   "1, 3, 5, 7",
+   "2, 4, 6, 8",
+   "1 sampai 8"
+  ],
+  "answer": "C",
+  "explanation": "Bilangan genap dilewati oleh continue, sehingga yang tercetak hanya bilangan ganjil 1, 3, 5, dan 7.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.522,
+  "closest_bank": "Perhatikan program berikut: for angka in range(1, 8): if angka % 2 == 0: continue print(angka) Angka"
+ },
+ {
+  "id": "DUEL-090",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Program di bawah menjumlahkan bilangan 1 sampai 12. Berapa hasil akhirnya?\njumlah = 0\nfor bil in range(1, 13):\n    jumlah = jumlah + bil\nprint(jumlah)",
+  "options": [
+   "12",
+   "13",
+   "144",
+   "78",
+   "66"
+  ],
+  "answer": "D",
+  "explanation": "1 + 2 + ... + 12 = 78.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.403,
+  "closest_bank": "Perhatikan program berikut: for angka in range(1, 11): if angka == 5: break print(angka) Angka yang "
+ },
+ {
+  "id": "DUEL-091",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Perulangan berikut berhenti begitu angka mencapai 18. Ada berapa bilangan yang sempat muncul?\nfor angka in range(1, 31):\n    if angka == 18:\n        break\n    print(angka)",
+  "options": [
+   "18",
+   "30",
+   "16",
+   "31",
+   "17"
+  ],
+  "answer": "E",
+  "explanation": "Angka 1 sampai 17 tercetak, lalu perulangan berhenti saat angka mencapai 18.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.53,
+  "closest_bank": "Perhatikan program berikut: for angka in range(1, 11): if angka == 5: break print(angka) Angka yang "
+ },
+ {
+  "id": "DUEL-092",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Perulangan di bawah mencetak bilangan 1 sampai 15, kecuali kelipatan 4. Berapa bilangan yang muncul?\nfor angka in range(1, 16):\n    if angka % 4 == 0:\n        continue\n    print(angka)",
+  "options": [
+   "12",
+   "3",
+   "15",
+   "11",
+   "14"
+  ],
+  "answer": "A",
+  "explanation": "Dari 15 angka, 3 angka (4, 8, dan 12) dilewati, jadi 12 angka tercetak.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.54,
+  "closest_bank": "Perhatikan program berikut: for angka in range(1, 8): if angka % 2 == 0: continue print(angka) Angka"
+ },
+ {
+  "id": "DUEL-093",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Program bersarang di bawah ini mencetak tanda pagar dalam beberapa baris. Berapa baris yang dihasilkan?\nfor baris in range(1, 5):\n    for kolom in range(1, 4):\n        print(\"#\", end=\" \")\n    print()",
+  "options": [
+   "6",
+   "4",
+   "12",
+   "3",
+   "1"
+  ],
+  "answer": "B",
+  "explanation": "Perulangan luar berjalan 4 kali, jadi tercetak 4 baris (masing-masing berisi 3 tanda pagar).",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.521,
+  "closest_bank": "Perhatikan program berikut: for baris in range(1, 4): for kolom in range(1, 4): print(\"*\", end=\" \") "
+ },
+ {
+  "id": "DUEL-094",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Baik while maupun for sama-sama mengharuskan kita menulis sendiri nilai awal, kondisi, dan perubahan nilai.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "Salah",
+  "explanation": "while membutuhkan nilai awal, kondisi, dan perubahan nilai yang ditulis manual; for tidak, karena perubahan nilai diatur otomatis lewat range() atau list.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.533,
+  "closest_bank": "Perulangan for selalu membutuhkan nilai awal, kondisi, dan perubahan nilai yang ditulis manual seper"
+ },
+ {
+  "id": "DUEL-097",
+  "topik": "Array (List)",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Tanda apa yang mengapit isi sebuah list dalam Python?",
+  "options": [
+   "Tanda petik \" \"",
+   "Tanda pagar #",
+   "Kurung siku [ ]",
+   "Kurung biasa ( )",
+   "Kurung kurawal { }"
+  ],
+  "answer": "C",
+  "explanation": "List ditulis di antara kurung siku, misalnya [80, 75, 90].",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.552,
+  "closest_bank": "Manakah nama variabel yang BOLEH dipakai dalam Python?"
+ },
+ {
+  "id": "DUEL-098",
+  "topik": "Array (List)",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Jika list berisi [10, 20, 30], indeks berapakah yang dipakai untuk mengambil angka 10?",
+  "options": [
+   "-1",
+   "2",
+   "10",
+   "0",
+   "1"
+  ],
+  "answer": "D",
+  "explanation": "Indeks pertama dalam list Python adalah 0.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.443,
+  "closest_bank": "Perhatikan program berikut: x = 10 x += 5 print(x) Output yang tampil adalah ..."
+ },
+ {
+  "id": "DUEL-099",
+  "topik": "Array (List)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Perhatikan program berikut:\nharga = [12000, 15000, 9000, 20000, 11000]\nprint(harga[0])\n\nOutput yang tampil adalah ...",
+  "options": [
+   "15000",
+   "11000",
+   "9000",
+   "20000",
+   "12000"
+  ],
+  "answer": "E",
+  "explanation": "Indeks 0 mengambil data pertama dalam list, yaitu 12000.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.777,
+  "closest_bank": "Perhatikan program berikut: nilai = [80, 75, 90, 65, 85] print(nilai[0]) Output yang tampil adalah ."
+ },
+ {
+  "id": "DUEL-100",
+  "topik": "Array (List)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Program di bawah mencetak unsur terakhir dari sebuah list harga. Berapa yang tercetak?\nharga = [12000, 15000, 9000, 20000, 11000]\nprint(harga[-1])",
+  "options": [
+   "11000",
+   "12000",
+   "9000",
+   "20000",
+   "15000"
+  ],
+  "answer": "A",
+  "explanation": "Indeks -1 mengambil data terakhir dalam list, yaitu 11000.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.355,
+  "closest_bank": "Python membedakan huruf besar dan kecil, sehingga print dan Print dianggap berbeda."
+ },
+ {
+  "id": "DUEL-101",
+  "topik": "Array (List)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Metode apa yang dipakai untuk menambah satu data baru di ujung sebuah list?",
+  "options": [
+   "remove()",
+   "append()",
+   "add()",
+   "insert()",
+   "push()"
+  ],
+  "answer": "B",
+  "explanation": "append() menambahkan data di akhir list.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.556,
+  "closest_bank": "Perintah untuk menambahkan data di akhir list adalah ..."
+ },
+ {
+  "id": "DUEL-102",
+  "topik": "Array (List)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "List buah di bawah ini mula-mula berisi 2 nama, lalu ditambah satu nama lagi. Berapa jumlah isinya sekarang?\nbuah = [\"apel\", \"mangga\"]\nbuah.append(\"jeruk\")\nprint(len(buah))",
+  "options": [
+   "jeruk",
+   "5",
+   "3",
+   "2",
+   "4"
+  ],
+  "answer": "C",
+  "explanation": "Setelah ditambah jeruk, list berisi 3 data, jadi len(buah) = 3.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.366,
+  "closest_bank": "Kata kunci untuk perulangan dengan jumlah yang sudah diketahui adalah ..."
+ },
+ {
+  "id": "DUEL-103",
+  "topik": "Array (List)",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Untuk mengetahui ada berapa data di dalam sebuah list, kita memakai fungsi ...",
+  "options": [
+   "max()",
+   "count()",
+   "size()",
+   "len()",
+   "sum()"
+  ],
+  "answer": "D",
+  "explanation": "len() menghitung jumlah data dalam list.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.512,
+  "closest_bank": "Perintah untuk menambahkan data di akhir list adalah ..."
+ },
+ {
+  "id": "DUEL-104",
+  "topik": "Array (List)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Program di bawah menjumlahkan semua skor dalam sebuah list. Berapa hasilnya?\nskor = [70, 80, 90, 60, 75]\nprint(sum(skor))",
+  "options": [
+   "370",
+   "380",
+   "75",
+   "365",
+   "375"
+  ],
+  "answer": "E",
+  "explanation": "70 + 80 + 90 + 60 + 75 = 375.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.383,
+  "closest_bank": "Perhatikan program berikut: for baris in range(1, 4): for kolom in range(1, 4): print(\"*\", end=\" \") "
+ },
+ {
+  "id": "DUEL-105",
+  "topik": "Array (List)",
+  "bentuk": "PG",
+  "level": "Sukar",
+  "stem": "Tiga angka statistik dari list di bawah ini — jumlah, terbesar, terkecil — berturut-turut adalah ...\nangka = [15, 9, 27, 4, 19]\nprint(sum(angka), max(angka), min(angka))",
+  "options": [
+   "74 27 4",
+   "74 4 27",
+   "64 27 4",
+   "74 27 9",
+   "74 27 5"
+  ],
+  "answer": "A",
+  "explanation": "Jumlah 15 + 9 + 27 + 4 + 19 = 74, terbesar 27, dan terkecil 4.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.419,
+  "closest_bank": "Perhatikan program berikut: data = [12, 7, 25, 3, 18] print(sum(data), max(data), min(data)) Output "
+ },
+ {
+  "id": "DUEL-106",
+  "topik": "Array (List)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Program di bawah menghitung ada berapa bilangan genap dalam sebuah list. Berapa hasilnya?\nbilangan = [5, 12, 9, 20, 7, 14]\ngenap = 0\nfor x in bilangan:\n    if x % 2 == 0:\n        genap += 1\nprint(genap)",
+  "options": [
+   "5",
+   "3",
+   "4",
+   "2",
+   "6"
+  ],
+  "answer": "B",
+  "explanation": "Bilangan genap dalam list adalah 12, 20, dan 14, jadi genap = 3.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.533,
+  "closest_bank": "Perhatikan program berikut: data = [3, 8, 12, 7, 20, 15] genap = 0 for x in data: if x % 2 == 0: gen"
+ },
+ {
+  "id": "DUEL-107",
+  "topik": "Array (List)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Program di bawah mengubah isi list stok, lalu mencetaknya. Apa isi baris pertama yang tercetak?\nstok = [4, 9, 12]\nstok.append(7)\nstok[0] = stok[1] + stok[2]\nprint(stok)\nprint(len(stok))",
+  "options": [
+   "[4, 21, 12, 7]",
+   "[9, 9, 12, 7]",
+   "[21, 9, 12, 7]",
+   "[4, 9, 12, 7]",
+   "[21, 9, 12]"
+  ],
+  "answer": "C",
+  "explanation": "Setelah append, list menjadi [4, 9, 12, 7]; lalu stok[0] diganti dengan 9 + 12 = 21.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.347,
+  "closest_bank": "Perulangan for selalu membutuhkan nilai awal, kondisi, dan perubahan nilai yang ditulis manual seper"
+ },
+ {
+  "id": "DUEL-108",
+  "topik": "Array (List)",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Program di bawah menghitung berapa siswa yang lulus (nilai sekurang-kurangnya 60). Berapa hasilnya?\nnilai = [55, 80, 70, 40, 95]\nlulus = 0\nfor n in nilai:\n    if n >= 60:\n        lulus += 1\nprint(lulus)",
+  "options": [
+   "5",
+   "2",
+   "1",
+   "3",
+   "4"
+  ],
+  "answer": "D",
+  "explanation": "Nilai yang >= 60 adalah 80, 70, dan 95, jadi lulus = 3.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.55,
+  "closest_bank": "Perhatikan program berikut: nilai = [70, 85, 60, 90, 45] lulus = 0 for n in nilai: if n >= 60: lulus"
+ },
+ {
+  "id": "DUEL-109",
+  "topik": "Array (List)",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Sebuah list berisi 4 nama. Mengakses unsur kelimanya dengan indeks 4 akan memunculkan IndexError.",
+  "options": [
+   "Salah",
+   "Benar"
+  ],
+  "answer": "Benar",
+  "explanation": "List berisi 4 data hanya punya indeks 0 sampai 3, jadi indeks 4 berada di luar jangkauan.",
+  "source": "parallel-terverifikasi",
+  "max_sim": 0.483,
+  "closest_bank": "Menulis nilai[5] pada list yang hanya berisi 5 data akan menghasilkan IndexError."
+ },
+ {
+  "id": "DUEL-BS01",
+  "topik": "Python Dasar",
+  "bentuk": "BS",
+  "level": "Mudah",
+  "stem": "Perintah print('Halo') menampilkan teks Halo ke layar.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "A",
+  "explanation": "print() menampilkan isi di dalam tanda kurung ke layar.",
+  "source": "baru",
+  "max_sim": 0.549,
+  "closest_bank": "Perintah untuk menambahkan data di akhir list adalah ..."
+ },
+ {
+  "id": "DUEL-BS02",
+  "topik": "Python Dasar",
+  "bentuk": "BS",
+  "level": "Mudah",
+  "stem": "Tanda pagar (#) di awal baris membuat baris itu dijalankan sebagai perintah oleh Python.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "B",
+  "explanation": "Tanda # menandai komentar; baris komentar tidak dijalankan Python.",
+  "source": "baru",
+  "max_sim": 0.421,
+  "closest_bank": "Urutan yang benar dalam mengubah suatu masalah menjadi program adalah ..."
+ },
+ {
+  "id": "DUEL-BS03",
+  "topik": "Python Dasar",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Nama variabel dalam Python boleh diawali dengan angka, contohnya 2nilai = 5.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "B",
+  "explanation": "Nama variabel tidak boleh diawali angka; awali dengan huruf atau garis bawah (_).",
+  "source": "baru",
+  "max_sim": 0.545,
+  "closest_bank": "List dalam Python ditulis dengan tanda ..."
+ },
+ {
+  "id": "DUEL-BS04",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "BS",
+  "level": "Mudah",
+  "stem": "Blok perintah di bawah if hanya dijalankan bila kondisinya bernilai True.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "A",
+  "explanation": "if menjalankan bloknya hanya saat kondisi True; bila False, blok dilewati.",
+  "source": "baru",
+  "max_sim": 0.446,
+  "closest_bank": "Dalam Python, tanda = digunakan untuk membandingkan dua nilai."
+ },
+ {
+  "id": "DUEL-BS05",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Dalam percabangan Python, blok else hanya boleh ditulis setelah blok if.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "A",
+  "explanation": "else adalah pasangan if; tanpa blok if sebelumnya, else tidak bisa dipakai.",
+  "source": "baru (pengganti duplikat DUEL-076)",
+  "max_sim": 0.458,
+  "closest_bank": "Kata kunci untuk percabangan dalam Python adalah ..."
+ },
+ {
+  "id": "DUEL-BS06",
+  "topik": "Selection (Percabangan)",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Perintah elif hanya boleh ditulis setelah if, bukan sebelum if.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "A",
+  "explanation": "elif adalah lanjutan dari if; tanpa if sebelumnya, elif tidak bisa dipakai.",
+  "source": "baru",
+  "max_sim": 0.479,
+  "closest_bank": "Flowchart hanya dapat dibuat setelah program selesai ditulis."
+ },
+ {
+  "id": "DUEL-BS07",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "BS",
+  "level": "Mudah",
+  "stem": "Perulangan while berhenti sendiri ketika kondisinya menjadi False.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "A",
+  "explanation": "while mengulang selama kondisi True dan berhenti saat kondisi menjadi False.",
+  "source": "baru",
+  "max_sim": 0.521,
+  "closest_bank": "Kata kunci untuk perulangan berdasarkan kondisi adalah ..."
+ },
+ {
+  "id": "DUEL-BS08",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Perintah break di dalam perulangan membuat program mengulang dari awal.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "B",
+  "explanation": "break menghentikan perulangan; mengulang dari awal adalah tugas continue.",
+  "source": "baru",
+  "max_sim": 0.489,
+  "closest_bank": "Perintah yang tepat untuk membaca bilangan bulat dari pengguna adalah ..."
+ },
+ {
+  "id": "DUEL-BS09",
+  "topik": "Looping (Perulangan)",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Perulangan for i in range(2, 6) akan menampilkan bilangan 2, 3, 4, 5.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "A",
+  "explanation": "range berhenti sebelum batas akhir (6), jadi yang tampil adalah 2, 3, 4, 5.",
+  "source": "baru (tulis ulang)",
+  "max_sim": 0.511,
+  "closest_bank": "range(2, 11, 2) menghasilkan angka ..."
+ },
+ {
+  "id": "DUEL-BS10",
+  "topik": "Array (List)",
+  "bentuk": "BS",
+  "level": "Mudah",
+  "stem": "Jika buah = ['apel', 'mangga', 'jeruk'], maka buah[1] berisi 'apel'.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "B",
+  "explanation": "Indeks list dimulai dari 0, jadi buah[1] adalah 'mangga', bukan 'apel'.",
+  "source": "baru (tulis ulang)",
+  "max_sim": 0.42,
+  "closest_bank": "Tiga bagian penting dalam perulangan while adalah ..."
+ },
+ {
+  "id": "DUEL-BS11",
+  "topik": "Array (List)",
+  "bentuk": "BS",
+  "level": "Mudah",
+  "stem": "Perintah len(nama_list) menghitung banyak data di dalam list.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "A",
+  "explanation": "len() mengembalikan banyaknya unsur di dalam list.",
+  "source": "baru",
+  "max_sim": 0.595,
+  "closest_bank": "Perintah untuk menambahkan data di akhir list adalah ..."
+ },
+ {
+  "id": "DUEL-BS12",
+  "topik": "Fungsi",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Fungsi yang dibuat dengan def langsung berjalan tanpa perlu dipanggil.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "B",
+  "explanation": "Fungsi baru berjalan saat dipanggil; def hanya mendefinisikannya.",
+  "source": "baru",
+  "max_sim": 0.511,
+  "closest_bank": "Fungsi yang digunakan untuk menghitung jumlah data dalam list adalah ..."
+ },
+ {
+  "id": "DUEL-F01",
+  "topik": "Fungsi",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Kata kunci yang dipakai untuk membuat fungsi sendiri dalam Python adalah ...",
+  "options": [
+   "def",
+   "func",
+   "function",
+   "make"
+  ],
+  "answer": "A",
+  "explanation": "Fungsi dibuat dengan kata kunci def, diikuti nama fungsi dan tanda kurung.",
+  "source": "baru",
+  "max_sim": 0.717,
+  "closest_bank": "Kata kunci untuk percabangan dalam Python adalah ..."
+ },
+ {
+  "id": "DUEL-F02",
+  "topik": "Fungsi",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Program berikut memanggil salam('Ani'). Apa yang tercetak?\ndef salam(nama):\n    print('Halo', nama)\n\nsalam('Ani')",
+  "options": [
+   "Halo Ani",
+   "Halo nama",
+   "Ani",
+   "Halo"
+  ],
+  "answer": "A",
+  "explanation": "Parameter nama diisi 'Ani' saat pemanggilan, jadi tercetak 'Halo Ani'.",
+  "source": "baru",
+  "max_sim": 0.528,
+  "closest_bank": "Program berikut: angka = 1 while angka print(angka) Program tersebut akan ..."
+ },
+ {
+  "id": "DUEL-F03",
+  "topik": "Fungsi",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Apa perbedaan return dan print di dalam sebuah fungsi?",
+  "options": [
+   "return mengembalikan nilai yang bisa disimpan dan dipakai lagi, print hanya menampilkan ke layar",
+   "print mengembalikan nilai, return hanya menampilkan",
+   "return dan print selalu menghasilkan hal yang sama",
+   "return hanya bisa dipakai di luar fungsi"
+  ],
+  "answer": "A",
+  "explanation": "return mengirim nilai keluar dari fungsi; print hanya menampilkannya.",
+  "source": "baru",
+  "max_sim": 0.449,
+  "closest_bank": "Kata kunci untuk perulangan berdasarkan kondisi adalah ..."
+ },
+ {
+  "id": "DUEL-F04",
+  "topik": "Fungsi",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Berapa yang tercetak dari program berikut?\ndef kali(a, b):\n    return a * b\n\nhasil = kali(3, 4)\nprint(hasil)",
+  "options": [
+   "12",
+   "7",
+   "34",
+   "3"
+  ],
+  "answer": "A",
+  "explanation": "kali(3, 4) mengembalikan 3 * 4 = 12, lalu print menampilkan 12.",
+  "source": "baru",
+  "max_sim": 0.449,
+  "closest_bank": "Perhatikan program berikut: for angka in range(1, 11): if angka == 5: break print(angka) Angka yang "
+ },
+ {
+  "id": "DUEL-F05",
+  "topik": "Fungsi",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sedang",
+  "stem": "Program berikut memakai parameter bawaan (default). Apa yang tercetak?\ndef tambah(a, b=10):\n    return a + b\n\nprint(tambah(5))",
+  "options": [
+   "15",
+   "5",
+   "10",
+   "50"
+  ],
+  "answer": "A",
+  "explanation": "b tidak diisi sehingga memakai nilai bawaan 10; 5 + 10 = 15.",
+  "source": "baru",
+  "max_sim": 0.413,
+  "closest_bank": "Manakah program berikut yang menampilkan angka 1 sampai 5? (Pilih lebih dari satu jawaban yang benar"
+ },
+ {
+  "id": "DUEL-F06",
+  "topik": "Fungsi",
+  "bentuk": "TEBAK_OUTPUT",
+  "level": "Sukar",
+  "stem": "Perhatikan program berikut. Baris terakhir yang tercetak adalah ...\nnilai = 7\n\ndef ganti():\n    nilai = 3\n    print(nilai)\n\nganti()\nprint(nilai)",
+  "options": [
+   "7",
+   "3",
+   "3 dan 7",
+   "Terjadi error"
+  ],
+  "answer": "A",
+  "explanation": "nilai di dalam fungsi bersifat lokal; ganti() mencetak 3, tetapi nilai di luar tetap 7.",
+  "source": "baru",
+  "max_sim": 0.556,
+  "closest_bank": "Perhatikan program berikut: nilai = [80, 75, 90, 65, 85] print(nilai[0]) Output yang tampil adalah ."
+ },
+ {
+  "id": "DUEL-F07",
+  "topik": "Fungsi",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Variabel yang dibuat di dalam fungsi bisa langsung dipakai di luar fungsi.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "B",
+  "explanation": "Variabel lokal hanya hidup di dalam fungsi; memakainya di luar menimbulkan NameError.",
+  "source": "baru",
+  "max_sim": 0.485,
+  "closest_bank": "Manakah nama variabel yang TIDAK boleh dipakai dalam Python?"
+ },
+ {
+  "id": "DUEL-F08",
+  "topik": "Fungsi",
+  "bentuk": "BS",
+  "level": "Sedang",
+  "stem": "Fungsi yang tidak memakai return akan mengembalikan nilai None.",
+  "options": [
+   "Benar",
+   "Salah"
+  ],
+  "answer": "A",
+  "explanation": "Tanpa return, Python mengembalikan None secara otomatis.",
+  "source": "baru",
+  "max_sim": 0.477,
+  "closest_bank": "Fungsi yang digunakan untuk menghitung jumlah data dalam list adalah ..."
+ }
+]

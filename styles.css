@@ -1,0 +1,132 @@
+/* Duel Python — styles.css (IFP landscape + HP portrait) */
+:root{
+  --blue:#2563eb; --blue-bg:#dbeafe; --blue-dark:#1e40af;
+  --orange:#ea580c; --orange-bg:#ffedd5; --orange-dark:#9a3412;
+  --bg:#f4f6fb; --surface:#fff; --surface2:#eef1f7;
+  --text:#1b2433; --muted:#667085; --border:#d9dee8;
+  --ok:#15803d; --ok-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2;
+  --warn:#b45309; --radius:14px;
+}
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit;color:var(--text)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px 60px}
+.hidden{display:none!important}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+
+header.app{background:linear-gradient(135deg,var(--blue),#0f2a5c);color:#fff;padding:18px 0 14px}
+header.app h1{margin:0;font-size:1.4rem;line-height:1.25}
+header.app .sub{margin:4px 0 0;opacity:.92;font-size:.92rem}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toolbtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:7px 12px;font-size:.9rem}
+.toolbtn[aria-pressed="false"]{opacity:.65}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(16,24,40,.08)}
+.card h2{margin:0 0 10px;font-size:1.2rem}
+.card ul,.card ol{margin:8px 0;padding-left:22px}
+.card li{margin:5px 0}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 20px;font-weight:700;background:var(--blue);color:#fff;text-align:center}
+.btn.big{font-size:1.1rem;padding:15px 26px}
+.btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn.warn{background:var(--warn)}
+.btn.danger{background:var(--bad)}
+.btn.block{display:block;width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .grow{flex:1}
+label.f{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
+select.f,input.f{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;background:var(--surface2);color:var(--muted)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+.dot.blue{background:var(--blue)}
+.dot.orange{background:var(--orange)}
+
+/* ---------- beranda ---------- */
+.moderow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.modebtn{border:2px solid var(--border);background:var(--surface);border-radius:12px;padding:14px 8px;font-weight:700;font-size:.95rem}
+.modebtn.active{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-dark)}
+.teamnames{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ---------- hitung mundur ---------- */
+.countdown-big{font-size:7rem;font-weight:800;text-align:center;color:var(--blue);line-height:1.2;margin:40px 0 0}
+
+/* ---------- duel ---------- */
+.dueltop{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.timerbar{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.timerbar>i{display:block;height:100%;background:var(--blue);transition:width .2s linear}
+.timerbar.low>i{background:var(--bad)}
+.timertext{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 10px}
+.qbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px;box-shadow:0 2px 10px rgba(16,24,40,.08)}
+.qbox .stem-text{font-size:1.15rem;font-weight:600;white-space:pre-line}
+.qbox pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px;overflow-x:auto;font-size:.95rem;line-height:1.55;margin:10px 0}
+.qbox pre code{background:none;padding:0}
+.duelgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{border-radius:var(--radius);padding:14px;border:2px solid}
+.panel.blue{background:var(--blue-bg);border-color:var(--blue)}
+.panel.orange{background:var(--orange-bg);border-color:var(--orange)}
+.panel.locked{opacity:.75}
+.pname{font-weight:800;font-size:1.05rem}
+.panel.blue .pname{color:var(--blue-dark)}
+.panel.orange .pname{color:var(--orange-dark)}
+.pscore{font-size:2.6rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.pstreak{font-size:.9rem;font-weight:700;color:var(--warn);min-height:1.3em}
+.pstatus{font-size:.85rem;color:var(--muted);min-height:1.3em;margin-bottom:8px}
+.rebut{
+  display:block;width:100%;min-height:72px;border:0;border-radius:14px;
+  font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:.5px;
+}
+.panel.blue .rebut{background:var(--blue)}
+.panel.orange .rebut{background:var(--orange)}
+.rebut:disabled{opacity:.45;cursor:not-allowed}
+.rebut.armed{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts .opt{
+  display:flex;gap:10px;align-items:center;text-align:left;width:100%;
+  min-height:64px;background:var(--surface);border:2px solid var(--border);
+  border-radius:12px;padding:10px 12px;font-size:1rem;font-weight:600;
+}
+.opts .opt .key{
+  flex:0 0 28px;height:28px;border-radius:50%;background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;
+}
+.opts .opt:disabled{opacity:1}
+.opts .opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opts .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opts .opt.bs{justify-content:center;font-size:1.2rem;min-height:72px}
+
+/* ---------- pemenang ---------- */
+.finalscores{display:flex;gap:12px;justify-content:center;margin:16px 0}
+.fscore{flex:1;max-width:260px;border-radius:14px;padding:16px;border:2px solid}
+.fscore.blue{background:var(--blue-bg);border-color:var(--blue)}
+.fscore.orange{background:var(--orange-bg);border-color:var(--orange)}
+.fscore span{display:block;font-weight:700}
+.fscore b{font-size:2.4rem}
+#winnerTitle{font-size:1.8rem;margin:8px 0}
+.confetti{position:relative;height:0;overflow:visible}
+.confetti i{position:absolute;top:-10px;width:10px;height:16px;opacity:.9;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(340px) rotate(540deg);opacity:0}}
+
+/* ---------- modal & toast ---------- */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;z-index:40;overflow-y:auto}
+.modalbox{background:var(--surface);border-radius:var(--radius);padding:20px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto}
+.modalbox h2{margin-top:0}
+.modalbox ol{padding-left:22px}
+.modalbox li{margin:8px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;box-shadow:0 4px 18px rgba(0,0,0,.3);z-index:50;display:none}
+footer.app{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 30px}
+
+@media (max-width:640px){
+  .moderow{grid-template-columns:1fr}
+  .teamnames,.row2{grid-template-columns:1fr}
+  .pscore{font-size:2rem}
+  .rebut{min-height:64px;font-size:1.15rem}
+  .opts .opt{min-height:56px;font-size:.92rem}
+  .qbox .stem-text{font-size:1.05rem}
+  header.app h1{font-size:1.2rem}
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duel Python — KKA Kelas X</title>
+<meta name="description" content="Game duel Python 2 pemain/2 kelompok untuk IFP. Mekanik rebut: siapa cepat menekan, dia menjawab.">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="app">
+  <div class="wrap">
+    <h1>⚔️ Duel Python — KKA Kelas X</h1>
+    <p class="sub">Siapa cepat menekan, dia menjawab. Salah = terkunci, lawan bisa mencuri!</p>
+    <div class="topbar">
+      <span class="tools">
+        <button class="toolbtn" id="btnSuara" aria-pressed="true">🔊 Suara</button>
+        <button class="toolbtn" id="btnFullscreen">⛶ Layar Penuh</button>
+        <button class="toolbtn" id="btnRiwayat">📜 Riwayat</button>
+        <button class="toolbtn" id="btnPanduan">📖 Panduan Guru</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- BERANDA -->
+  <section id="screen-home" class="screen">
+    <div class="card">
+      <h2>Pilih Mode</h2>
+      <div class="moderow" role="group" aria-label="Mode permainan">
+        <button class="modebtn active" data-mode="duel2">👥 Duel 2 Orang</button>
+        <button class="modebtn" data-mode="kelompok">🏫 Duel 2 Kelompok</button>
+        <button class="modebtn" data-mode="solo">🤖 Solo vs Bot</button>
+      </div>
+      <div class="teamnames">
+        <div>
+          <label class="f" for="namaBiru">Tim Biru <span class="dot blue"></span></label>
+          <input class="f" id="namaBiru" type="text" value="Tim Biru" maxlength="20">
+        </div>
+        <div>
+          <label class="f" for="namaOranye">Tim Oranye <span class="dot orange"></span></label>
+          <input class="f" id="namaOranye" type="text" value="Tim Oranye" maxlength="20">
+        </div>
+      </div>
+      <label class="f" for="pilihTopik">Topik</label>
+      <select class="f" id="pilihTopik"></select>
+      <div class="row2">
+        <div>
+          <label class="f" for="pilihRonde">Jumlah ronde</label>
+          <select class="f" id="pilihRonde">
+            <option value="5">5 ronde</option>
+            <option value="10" selected>10 ronde</option>
+            <option value="15">15 ronde</option>
+            <option value="20">20 ronde</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="pilihWaktu">Waktu per soal</label>
+          <select class="f" id="pilihWaktu">
+            <option value="10">10 detik</option>
+            <option value="15">15 detik</option>
+            <option value="20" selected>20 detik</option>
+            <option value="30">30 detik</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn block big" id="btnMulai">▶ MULAI DUEL</button>
+    </div>
+    <div class="card">
+      <h2>Aturan Skor</h2>
+      <ul>
+        <li><b>Rebut:</b> tekan tombol REBUT secepatnya — yang lebih dulu menekan berhak menjawab.</li>
+        <li><b>Benar:</b> +100 poin. <b>Bonus kecepatan:</b> sampai +50 (makin cepat, makin besar).</li>
+        <li><b>Bonus streak:</b> +25 setiap jawaban benar beruntun ke-3 dan seterusnya.</li>
+        <li><b>Salah:</b> 0 poin, terkunci, dan lawan boleh <b>mencuri</b> dengan sisa waktu.</li>
+        <li><b>Waktu habis:</b> tidak ada yang mendapat poin di ronde itu.</li>
+      </ul>
+      <p class="small muted">Soal latihan paralel (mirip kisi-kisi ASAS, bukan soal ujian). 82 soal terverifikasi.</p>
+    </div>
+  </section>
+
+  <!-- HITUNG MUNDUR -->
+  <section id="screen-countdown" class="screen hidden">
+    <div class="countdown-big" id="countdownNum">3</div>
+    <p class="center muted">Siap-siap… tangan di tombol REBUT!</p>
+  </section>
+
+  <!-- DUEL -->
+  <section id="screen-duel" class="screen hidden">
+    <div class="dueltop">
+      <span class="pill" id="duelRonde">Ronde 1/10</span>
+      <span class="pill" id="duelBentuk">Pilihan Ganda</span>
+      <span class="pill" id="duelTopik">Campuran</span>
+    </div>
+    <div class="timerbar"><i id="timerFill"></i></div>
+    <div class="timertext" id="timerText">20 dtk</div>
+    <div class="qbox">
+      <div id="duelStem"></div>
+    </div>
+    <div class="duelgrid">
+      <div class="panel blue" id="panelBiru">
+        <div class="pname" id="pNamaBiru">Tim Biru</div>
+        <div class="pscore" id="pSkorBiru">0</div>
+        <div class="pstreak" id="pStreakBiru"></div>
+        <div class="pstatus" id="pStatusBiru"></div>
+        <button class="rebut" id="btnRebutBiru">✋ REBUT!</button>
+        <div class="opts" id="optsBiru"></div>
+      </div>
+      <div class="panel orange" id="panelOranye">
+        <div class="pname" id="pNamaOranye">Tim Oranye</div>
+        <div class="pscore" id="pSkorOranye">0</div>
+        <div class="pstreak" id="pStreakOranye"></div>
+        <div class="pstatus" id="pStatusOranye"></div>
+        <button class="rebut" id="btnRebutOranye">✋ REBUT!</button>
+        <div class="opts" id="optsOranye"></div>
+      </div>
+    </div>
+    <div class="card hidden" id="revealBox">
+      <h2 id="revealJudul">Pembahasan</h2>
+      <p id="revealKunci"></p>
+      <p id="revealPoin"></p>
+      <p class="muted" id="revealExp"></p>
+      <button class="btn block big" id="btnNextRonde">Ronde Berikutnya →</button>
+    </div>
+    <button class="btn ghost block" id="btnBatalDuel" style="margin-top:10px">✕ Batalkan Duel</button>
+  </section>
+
+  <!-- PEMENANG -->
+  <section id="screen-winner" class="screen hidden">
+    <div class="card center">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <h2 id="winnerTitle">TIM BIRU MENANG!</h2>
+      <div class="finalscores">
+        <div class="fscore blue"><span id="fNamaBiru">Tim Biru</span><b id="fSkorBiru">0</b></div>
+        <div class="fscore orange"><span id="fNamaOranye">Tim Oranye</span><b id="fSkorOranye">0</b></div>
+      </div>
+      <p class="muted" id="winnerDetail"></p>
+      <div class="row center" style="justify-content:center">
+        <button class="btn big" id="btnMainLagi">🔄 Main Lagi</button>
+        <button class="btn ghost big" id="btnGantiMode">⚙️ Ganti Mode</button>
+        <button class="btn warn big hidden" id="btnSuddenDeath">⚡ Ronde Penentuan</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app">
+    <p>Duel Python — KKA Kelas X • Soal paralel, bukan soal ujian.<br>SMAN 2 Kota Mojokerto • Untuk layar IFP dan HP.</p>
+  </footer>
+</div>
+
+<!-- MODAL RIWAYAT -->
+<div class="modal hidden" id="modalRiwayat" role="dialog" aria-label="Riwayat pertandingan">
+  <div class="modalbox">
+    <h2>📜 Riwayat Pertandingan</h2>
+    <div id="riwayatList"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn danger" id="btnHapusRiwayat">🗑 Hapus Riwayat</button>
+      <button class="btn ghost grow" data-close>Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PANDUAN -->
+<div class="modal hidden" id="modalPanduan" role="dialog" aria-label="Panduan guru">
+  <div class="modalbox">
+    <h2>📖 Panduan Guru</h2>
+    <ol>
+      <li>Buka tautan game ini di browser IFP (layar sentuh), lalu tekan <b>Layar Penuh</b>.</li>
+      <li>Dua siswa/kelompok berdiri di kiri-kanan layar: kiri = Tim Biru, kanan = Tim Oranye.</li>
+      <li>Soal muncul di tengah. Siapa paling cepat menekan <b>REBUT</b>, dia yang menjawab.</li>
+      <li>Jawaban salah = terkunci; lawan boleh mencuri dengan sisa waktu.</li>
+      <li>Setelah jawaban benar/salah, layar pembahasan muncul — gunakan untuk membahas bersama kelas sebelum lanjut ke ronde berikutnya.</li>
+      <li>Saran pembagian kelompok: giliran juru jawab tiap ronde, supaya semua anggota ikut berpikir.</li>
+      <li>Mode <b>Solo vs Bot</b> untuk latihan mandiri: Bot menjawab 2–6 detik setelah soal muncul, peluang benar sekitar 65%.</li>
+      <li>Riwayat pertandingan tersimpan otomatis di perangkat ini.</li>
+    </ol>
+    <button class="btn block" data-close>Mengerti</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="./app.js"></script>
+</body>
+</html>
