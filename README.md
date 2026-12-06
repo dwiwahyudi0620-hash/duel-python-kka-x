@@ -22,6 +22,25 @@ manual lewat web GitHub (Add file → Upload files) ke root repo. Manifest juga
 mencantumkan `icon.svg` (sizes "any") sehingga PWA tetap bisa diinstal di
 GitHub Pages sebelum PNG diunggah.
 
+## Mode online (registrasi, tantangan, duel real-time)
+
+Versi online memakai backend Python stdlib + SQLite di **r240 port 8827**:
+http://117.102.75.4:8827 (frontend + API satu origin). Lihat
+`server/README.md` untuk aturan poin, endpoint, dan cara menjalankan.
+
+- **Akun:** daftar/masuk dari aplikasi (nama, username unik, kelas, asal
+  sekolah, absen opsional, kata sandi min 4 karakter). Kata sandi hanya
+  disimpan sebagai hash PBKDF2.
+- **Poin:** poin = total skor game + bonus hasil (menang +100, seri +50,
+  kalah +25). Skor dihitung ulang di server dari jawaban per ronde.
+- **Tantangan Async:** tantang pemain lain, mainkan set soal yang sama,
+  skor dibandingkan (kedaluwarsa 3 hari).
+- **Duel Online:** ruang berkode 4 huruf, rebut real-time via SSE
+  (fallback polling 1,5 detik).
+- **Mode lokal tetap jalan** bila server tidak terjangkau (GitHub Pages
+  HTTPS memblokir HTTP, atau offline) — dengan pemberitahuan dan tautan
+  ke versi lengkap di atas.
+
 ## Deploy ke server t310
 
 ```bash

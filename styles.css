@@ -130,3 +130,22 @@ footer.app{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 3
   .qbox .stem-text{font-size:1.05rem}
   header.app h1{font-size:1.2rem}
 }
+
+/* ---------- online (registrasi, tantangan, duel online) ---------- */
+.banner{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:var(--radius);padding:12px 14px;margin:12px 0;font-size:.92rem}
+.banner a{color:var(--blue-dark);font-weight:700;word-break:break-all}
+.chip{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.85rem;background:var(--surface2);border:1px solid var(--border)}
+.accountbox{border-top:1px solid var(--border);margin-top:14px;padding-top:8px}
+.accountbox h3{margin:6px 0 2px;font-size:1rem}
+.roomcode{font-size:2.2rem;font-weight:800;letter-spacing:.4em;color:var(--blue-dark);margin:8px 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{flex:1;min-width:120px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center}
+.stat .num{display:block;font-size:1.5rem;font-weight:800}
+.stat .lbl{font-size:.82rem;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+.tbl tr.me{background:var(--blue-bg)}
+.listrow{display:block;width:100%;text-align:left;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:600}
+.score-big{font-size:1.3rem}
+#playOpts .opt{margin:0}
+#screen-play .opts{margin-top:10px}

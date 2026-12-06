@@ -129,7 +129,8 @@
       questions: [], round: 0, scores: [0, 0], streaks: [0, 0],
       phase: 'idle', turn: null, locked: [false, false],
       roundEndsAt: 0, timerH: null, botRebutH: null, botAnswerH: null,
-      suddenDeath: false, sdWinner: null, usedIds: {}, roundPoints: [0, 0], roundNote: ''
+      suddenDeath: false, sdWinner: null, usedIds: {}, roundPoints: [0, 0], roundNote: '',
+      log: [] // jejak jawaban per ronde (untuk verifikasi server mode online)
     };
   }
   function showScreen(id) {
@@ -140,7 +141,7 @@
 
   /* ---------- beranda ---------- */
   var mode = 'duel2';
-  $$('.modebtn').forEach(function (b) {
+  $$('#screen-home .modebtn').forEach(function (b) {
     b.addEventListener('click', function () {
       $$('.modebtn').forEach(function (x) { x.classList.remove('active'); });
       b.classList.add('active');
@@ -173,6 +174,7 @@
     g.timePer = +$('#pilihWaktu').value;
     g.questions = sampleQuestions(g.topic, g.rounds);
     g.questions.forEach(function (q) { g.usedIds[q.id] = true; });
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.beforeStart) window.DUEL_ONLINE.beforeStart(g);
     G = g;
     startCountdown();
   });
@@ -302,6 +304,7 @@
   $('#btnRebutBiru').addEventListener('click', function () { onRebut(0); });
   $('#btnRebutOranye').addEventListener('click', function () { onRebut(1); });
   function onRebut(side) {
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return; // duel online dikendalikan online.js
     if (!G || G.phase !== 'rebut') return;
     if (G.mode === 'solo' && side === 1) return;
     clearBotTimers();
@@ -311,12 +314,15 @@
     renderPanels();
   }
   function onAnswer(side, idx) {
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return; // duel online dikendalikan online.js
     if (!G) return;
     if (G.phase !== 'answer' && G.phase !== 'steal') return;
     if (G.turn !== side) return;
     var q = curQ();
     var ci = correctIndex(q);
     G['picked' + side] = idx;
+    if (!G.log) G.log = [];
+    G.log.push({ round: G.round, qid: q.id, actor: side, chosen: idx, time_left_ms: Math.max(0, G.roundEndsAt - Date.now()) });
     if (idx === ci) {
       var left = Math.max(0, G.roundEndsAt - Date.now());
       var speed = Math.round(50 * left / (G.timePer * 1000));
@@ -348,8 +354,13 @@
     }
   }
   function onTimeout() {
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return;
     if (!G || G.phase === 'reveal') return;
     stopTimers();
+    if (G.phase === 'answer' || G.phase === 'steal') {
+      if (!G.log) G.log = [];
+      G.log.push({ round: G.round, qid: curQ().id, actor: G.turn, chosen: null, time_left_ms: 0 });
+    }
     if (G.phase === 'rebut') G.roundNote = 'Waktu habis — tidak ada yang merebut. Tidak ada poin.';
     else G.roundNote = 'Waktu habis saat ' + teamName(G.turn) + ' berpikir. Tidak ada poin tambahan.';
     showReveal();
@@ -369,6 +380,7 @@
     $('#revealBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   $('#btnNextRonde').addEventListener('click', function () {
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return; // online.js menangani lanjut
     if (!G) return;
     if (G.suddenDeath) {
       if (G.sdWinner !== null && G.sdWinner !== undefined) { finishMatch(G.sdWinner); return; }
@@ -379,6 +391,7 @@
     startRound(G.round + 1);
   });
   $('#btnBatalDuel').addEventListener('click', function () {
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return; // online.js menangani batal
     if (!G) return;
     if (!confirm('Batalkan duel ini? Skor tidak disimpan.')) return;
     stopTimers();
@@ -442,6 +455,9 @@
     history.unshift(rec);
     history = history.slice(0, 30);
     saveJSON('duel-python-kka-x:history', history);
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.onLocalMatchEnd) {
+      try { window.DUEL_ONLINE.onLocalMatchEnd(G, rec); } catch (e) { console.warn(e); }
+    }
     showWinner(winner);
   }
   function showWinner(winner) {
@@ -476,16 +492,19 @@
     }
   }
   $('#btnMainLagi').addEventListener('click', function () {
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return; // duel online: tombol disembunyikan
     if (!G) return;
     var g = newGame();
     g.mode = G.mode; g.modeLabel = G.modeLabel; g.team1 = G.team1; g.team2 = G.team2;
     g.topic = G.topic; g.rounds = G.rounds; g.timePer = G.timePer;
     g.questions = sampleQuestions(g.topic, g.rounds);
     g.questions.forEach(function (q) { g.usedIds[q.id] = true; });
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.beforeStart) window.DUEL_ONLINE.beforeStart(g);
     G = g;
     startCountdown();
   });
   $('#btnGantiMode').addEventListener('click', function () {
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return;
     stopTimers();
     G = null;
     showScreen('#screen-home');
@@ -500,6 +519,14 @@
     });
   }
 
+  /* ---------- API publik untuk online.js ---------- */
+  window.DUEL = {
+    get QUESTIONS() { return QUESTIONS; },
+    correctIndex: correctIndex, renderStem: renderStem,
+    sampleQuestions: sampleQuestions, showScreen: showScreen, toast: toast,
+    TOPIC_LABEL: TOPIC_LABEL, BENTUK_LABEL: BENTUK_LABEL, LETTERS: LETTERS
+  };
+
   /* ---------- init ---------- */
   applySoundBtn();
   fetch('./questions.json').then(function (r) {
@@ -508,6 +535,7 @@
   }).then(function (data) {
     QUESTIONS = data;
     populateTopics();
+    if (window.DUEL_ONLINE && window.DUEL_ONLINE.onQuestionsLoaded) window.DUEL_ONLINE.onQuestionsLoaded();
   }).catch(function (e) {
     console.error(e);
     document.body.innerHTML = '<div class="wrap"><div class="card"><h2>Gagal memuat soal duel</h2><p>Periksa koneksi, lalu muat ulang halaman. (' + esc(e.message) + ')</p></div></div>';

@@ -24,10 +24,12 @@
         <button class="toolbtn" id="btnPanduan">📖 Panduan Guru</button>
       </span>
     </div>
+    <div class="topbar" id="authBar" style="margin-top:6px"></div>
   </div>
 </header>
 
 <div class="wrap">
+  <div class="banner hidden" id="onlineBanner" role="status"></div>
   <!-- BERANDA -->
   <section id="screen-home" class="screen">
     <div class="card">
@@ -70,6 +72,33 @@
         </div>
       </div>
       <button class="btn block big" id="btnMulai">▶ MULAI DUEL</button>
+      <div class="accountbox">
+        <h3>Akun Pemain (Duel di HP ini)</h3>
+        <p class="small muted" id="p1who">Tamu — masuk dulu supaya poin tersimpan.</p>
+        <label class="f" for="p2mode">Pemain Oranye</label>
+        <select class="f" id="p2mode">
+          <option value="tamu" selected>Tamu (tanpa poin)</option>
+          <option value="daftar">Pemain terdaftar (poin masuk ke akunnya)</option>
+        </select>
+        <div id="p2login" class="hidden">
+          <input class="f" id="p2user" type="text" placeholder="Username Oranye" autocomplete="username">
+          <input class="f" id="p2pass" type="password" placeholder="Kata sandi Oranye" autocomplete="current-password">
+          <button class="btn" id="btnP2Verify" type="button">Verifikasi Pemain Oranye</button>
+          <p class="small" id="p2status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🌐 Mode Online</h2>
+      <p class="small muted">Butuh akun dan koneksi ke server. Poin tersimpan dan masuk peringkat.</p>
+      <div class="row">
+        <button class="btn grow" id="btnGoChallenges">⚔️ Tantangan</button>
+        <button class="btn grow" id="btnGoOnline">📡 Duel Online</button>
+      </div>
+      <div class="row">
+        <button class="btn grow" id="btnGoLeaderboard">🏆 Peringkat</button>
+        <button class="btn grow" id="btnGoProfile">👤 Profil Saya</button>
+      </div>
     </div>
     <div class="card">
       <h2>Aturan Skor</h2>
@@ -144,8 +173,182 @@
         <button class="btn big" id="btnMainLagi">🔄 Main Lagi</button>
         <button class="btn ghost big" id="btnGantiMode">⚙️ Ganti Mode</button>
         <button class="btn warn big hidden" id="btnSuddenDeath">⚡ Ronde Penentuan</button>
+        <button class="btn primary big hidden" id="btnOnlineDone">🏠 Kembali</button>
       </div>
     </div>
+  </section>
+
+  <!-- AKUN -->
+  <section id="screen-auth" class="screen hidden">
+    <div class="card">
+      <h2>🔑 Akun Duel Python</h2>
+      <p class="small muted">Akun menyimpan poin, riwayat, tantangan, dan duel online. Satu akun untuk satu siswa.</p>
+      <div class="moderow">
+        <button class="modebtn active" id="tabLogin">Masuk</button>
+        <button class="modebtn" id="tabRegister">Daftar</button>
+      </div>
+      <form id="formLogin">
+        <input class="f" id="loginUser" type="text" placeholder="Username" autocomplete="username" required>
+        <input class="f" id="loginPass" type="password" placeholder="Kata sandi" autocomplete="current-password" required>
+        <button class="btn primary block big" type="submit">Masuk</button>
+      </form>
+      <form id="formRegister" class="hidden">
+        <input class="f" id="regName" type="text" placeholder="Nama lengkap" maxlength="80" required>
+        <input class="f" id="regUser" type="text" placeholder="Username (3–20 karakter, huruf/angka/_)" maxlength="20" required>
+        <select class="f" id="regKelas" required>
+          <option value="" disabled selected>Pilih kelas</option>
+          <option>X-6</option><option>X-7</option><option>X-8</option><option>X-9</option>
+          <option>X-10</option><option>X-11</option><option>X-12</option><option>Lainnya</option>
+        </select>
+        <input class="f" id="regSekolah" type="text" value="SMAN 2 Kota Mojokerto" maxlength="120" required>
+        <input class="f" id="regAbsen" type="text" placeholder="Nomor absen (opsional)" maxlength="10">
+        <input class="f" id="regPass" type="password" placeholder="Kata sandi (min 4 karakter)" minlength="4" required>
+        <input class="f" id="regPass2" type="password" placeholder="Ulangi kata sandi" minlength="4" required>
+        <button class="btn primary block big" type="submit">Buat Akun</button>
+      </form>
+      <button class="btn ghost block" id="btnGuest" type="button">Lanjutkan tanpa akun (mode lokal)</button>
+      <button class="btn ghost block" id="btnAuthBack" type="button">← Kembali ke Beranda</button>
+    </div>
+  </section>
+
+  <!-- TANTANGAN -->
+  <section id="screen-challenges" class="screen hidden">
+    <div class="card">
+      <h2>⚔️ Tantangan Async</h2>
+      <p class="small muted">Kamu main dulu, lalu lawan memainkan set soal yang sama. Skor dibandingkan setelah keduanya selesai. Kedaluwarsa 3 hari.</p>
+      <h3>Buat Tantangan Baru</h3>
+      <input class="f" id="chSearch" type="search" placeholder="Cari lawan (nama / username)…" autocomplete="off">
+      <div id="chResults"></div>
+      <p class="small" id="chOppPicked">Belum ada lawan dipilih.</p>
+      <div class="row2">
+        <div>
+          <label class="f" for="chN">Jumlah soal</label>
+          <select class="f" id="chN"><option value="5" selected>5 soal</option><option value="10">10 soal</option></select>
+        </div>
+        <div>
+          <label class="f" for="chTime">Waktu per soal</label>
+          <select class="f" id="chTime"><option value="10">10 detik</option><option value="15">15 detik</option><option value="20" selected>20 detik</option><option value="30">30 detik</option></select>
+        </div>
+      </div>
+      <label class="f" for="chTopic">Topik</label>
+      <select class="f" id="chTopic"></select>
+      <button class="btn primary block big" id="btnChCreate">Kirim Tantangan &amp; Mainkan</button>
+    </div>
+    <div class="card">
+      <h3>Tantangan Masuk</h3>
+      <div id="chIncoming"></div>
+    </div>
+    <div class="card">
+      <h3>Tantangan Keluar</h3>
+      <div id="chOutgoing"></div>
+    </div>
+    <button class="btn ghost block" id="btnChBack">← Kembali ke Beranda</button>
+  </section>
+
+  <!-- MAIN SOAL (ASYNC) -->
+  <section id="screen-play" class="screen hidden">
+    <div id="playGame">
+      <div class="card">
+        <div class="dueltop">
+          <span class="pill" id="playProg">Soal 1 / 5</span>
+          <span class="pill" id="playBentuk">Pilihan Ganda</span>
+          <span class="pill" id="playTopik">Campuran</span>
+        </div>
+        <div class="timerbar"><i id="playTimerFill"></i></div>
+        <div class="timertext" id="playTimerText">20 detik</div>
+        <div class="qbox"><div id="playStem"></div></div>
+        <div class="opts" id="playOpts"></div>
+        <div class="card hidden" id="playReveal">
+          <h2 id="playRevJudul">Pembahasan</h2>
+          <p id="playRevKunci"></p>
+          <p class="muted" id="playRevExp"></p>
+          <button class="btn block big" id="btnPlayNext">Soal Berikutnya →</button>
+        </div>
+      </div>
+      <button class="btn ghost block" id="btnPlayQuit">✕ Keluar (jawaban yang sudah dikirim tersimpan)</button>
+      <button class="btn ghost block" id="btnPlayBack">← Kembali ke Tantangan</button>
+    </div>
+    <div id="playResult" class="card hidden"></div>
+  </section>
+
+  <!-- DUEL ONLINE -->
+  <section id="screen-online" class="screen hidden">
+    <div class="card">
+      <h2>📡 Duel Online (Real-time)</h2>
+      <p class="small muted">Buat ruang, lawan gabung dengan kode, keduanya tekan Siap — lalu rebut seperti di HP ini, tapi lewat dua perangkat.</p>
+      <h3>Buat Ruang</h3>
+      <label class="f" for="onTopic">Topik</label>
+      <select class="f" id="onTopic"></select>
+      <div class="row2">
+        <div>
+          <label class="f" for="onRounds">Jumlah ronde</label>
+          <select class="f" id="onRounds"><option value="5" selected>5 ronde</option><option value="10">10 ronde</option><option value="15">15 ronde</option><option value="20">20 ronde</option></select>
+        </div>
+        <div>
+          <label class="f" for="onTime">Waktu per soal</label>
+          <select class="f" id="onTime"><option value="10">10 detik</option><option value="15">15 detik</option><option value="20" selected>20 detik</option><option value="30">30 detik</option></select>
+        </div>
+      </div>
+      <input class="f" id="onInviteSearch" type="search" placeholder="Undang pemain (nama / username, opsional)…" autocomplete="off">
+      <div id="onInviteResults"></div>
+      <p class="small" id="onInvitePicked">Tidak ada yang diundang (siapa pun bisa gabung pakai kode).</p>
+      <button class="btn primary block big" id="btnRoomCreate">Buat Ruang</button>
+    </div>
+    <div class="card">
+      <h3>Gabung dengan Kode</h3>
+      <div class="row">
+        <input class="f grow" id="onCode" type="text" placeholder="Kode 4 huruf" maxlength="4" style="text-transform:uppercase">
+        <button class="btn primary" id="btnRoomJoin">Gabung</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Undangan Masuk</h3>
+      <div id="onInvites"></div>
+    </div>
+    <button class="btn ghost block" id="btnOnBack">← Kembali ke Beranda</button>
+  </section>
+
+  <!-- LOBI RUANG -->
+  <section id="screen-online-lobby" class="screen hidden">
+    <div class="card center">
+      <h2>Ruang Duel</h2>
+      <p>Kode ruang:</p>
+      <div class="roomcode" id="onLobbyCode">————</div>
+      <p class="muted"><span id="onLobbyTopic"></span> • <span id="onLobbyRounds"></span></p>
+      <p class="small muted">Bagikan kode ini ke lawan. Ruang kedaluwarsa 5 menit bila lawan tidak gabung.</p>
+      <div id="onLobbyPlayers"></div>
+      <button class="btn primary big block" id="btnRoomReady">✔ Saya Siap!</button>
+      <button class="btn ghost block" id="btnRoomLeave">✕ Keluar dari Ruang</button>
+      <button class="btn ghost block" id="btnLobbyBack">← Kembali</button>
+    </div>
+  </section>
+
+  <!-- PERINGKAT -->
+  <section id="screen-leaderboard" class="screen hidden">
+    <div class="card">
+      <h2>🏆 Papan Peringkat</h2>
+      <p class="small muted">Poin = total skor game + bonus hasil (menang +100, seri +50, kalah +25).</p>
+      <label class="f" for="lbKelas">Filter kelas</label>
+      <select class="f" id="lbKelas">
+        <option value="">Semua kelas</option>
+        <option>X-6</option><option>X-7</option><option>X-8</option><option>X-9</option>
+        <option>X-10</option><option>X-11</option><option>X-12</option><option>Lainnya</option>
+      </select>
+      <div id="lbTable"></div>
+    </div>
+    <button class="btn ghost block" id="btnLbBack">← Kembali ke Beranda</button>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="screen-profile" class="screen hidden">
+    <div class="card">
+      <h2>👤 Profil Saya</h2>
+      <div class="stats" id="pfStats"></div>
+      <h3>Riwayat Pertandingan</h3>
+      <div id="pfHistory"></div>
+      <button class="btn danger" id="btnLogout2">Keluar dari Akun</button>
+    </div>
+    <button class="btn ghost block" id="btnPfBack">← Kembali ke Beranda</button>
   </section>
 
   <footer class="app">
@@ -185,5 +388,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 <script src="./app.js"></script>
+<script src="./online.js"></script>
 </body>
 </html>
