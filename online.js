@@ -24,8 +24,15 @@
   /* ---------- API ---------- */
   // Urutan basis API: (1) same-origin dulu — otomatis benar di host/port mana
   // pun server API berjalan; (2) URL kanonik publik; (3) tailnet t310.
+  // PATH_PREFIX: bila aplikasi disajikan di bawah subpath (mis. /duel/ lewat
+  // reverse proxy nginx), panggilan API same-origin memakai awalan yang sama.
+  var PATH_PREFIX = (function () {
+    var p = window.location.pathname || '/';
+    var dir = p.slice(0, p.lastIndexOf('/'));
+    return (dir === '/' ? '' : dir);
+  })();
   var API_PUBLIC = 'http://askala44.sman2mojokerto.sch.id:8826';
-  var API_BASES = ['', API_PUBLIC, 'http://100.104.134.77:8826'];
+  var API_BASES = [PATH_PREFIX, API_PUBLIC, 'http://100.104.134.77:8826'];
   var API_BASE = ''; // basis aktif; diisi api() setelah ada basis yang berhasil
   var ONLINE = false, ME = null, TOKEN = null, P2AUTH = null;
   try {
