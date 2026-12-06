@@ -46,7 +46,7 @@ ROOM_DISCONNECT_GRACE = 30   # detik sebelum match dibatalkan bila pemain putus
 REVEAL_SECONDS = 8
 BODY_LIMIT = 65536
 
-KELAS_OK = ["X-6", "X-7", "X-8", "X-9", "X-10", "X-11", "X-12", "Lainnya"]
+KELAS_OK = ["X-01", "X-02", "X-03", "X-04", "X-05", "X-06", "X-07", "X-08", "X-09", "X-10", "X-11", "X-12", "Lainnya"]
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_]{3,20}$")
 CODE_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ"  # tanpa I, L, O agar kode mudah dibaca
 
