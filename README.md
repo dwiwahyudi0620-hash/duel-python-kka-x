@@ -24,9 +24,10 @@ GitHub Pages sebelum PNG diunggah.
 
 ## Mode online (registrasi, tantangan, duel real-time)
 
-Versi online memakai backend Python stdlib + SQLite di **r240 port 8827**:
-http://117.102.75.4:8827 (frontend + API satu origin). Lihat
-`server/README.md` untuk aturan poin, endpoint, dan cara menjalankan.
+Versi online memakai backend Python stdlib + SQLite di **t310 port 8826**
+(frontend + API satu origin). URL kanonik: **http://askala44.sman2mojokerto.sch.id:8826**
+(publik); Tailscale http://100.104.134.77:8826; IP publik http://117.102.75.5:8826.
+Lihat `server/README.md` untuk aturan poin, endpoint, dan cara menjalankan.
 
 - **Akun:** daftar/masuk dari aplikasi (nama, username unik, kelas, asal
   sekolah, absen opsional, kata sandi min 4 karakter). Kata sandi hanya
@@ -45,11 +46,16 @@ http://117.102.75.4:8827 (frontend + API satu origin). Lihat
 
 ```bash
 # dari VM Muse (lihat ~/TOOLS.md untuk resep SSH)
-tar czf - -C . . | ssh -i /home/hatch/.ssh/id_ed25519 \
-  -o UserKnownHostsFile=/home/hatch/.ssh/known_hosts \
-  -o ProxyCommand="python3 ~/workspace/tools/tailscale-ssh-proxy.py %h %p" \
-  asistenmuse@100.104.134.77 "mkdir -p /home/asistenmuse/duel-python-kka-x && tar xzf - -C /home/asistenmuse/duel-python-kka-x"
-setsid nohup python3 -m http.server 8826 --directory /home/asistenmuse/duel-python-kka-x > /home/asistenmuse/duel-python-kka-x.log 2>&1 < /dev/null &
+# salin seluruh isi folder ini ke /home/asistenmuse/duel-python-kka-x,
+# lalu di t310:
+cd /home/asistenmuse/duel-python-kka-x
+cp server/server.py ./server.py   # server.py jalan dari root (STATIC_DIR = folder ini)
+mkdir -p /home/asistenmuse/duel-python-data
+DUEL_PORT=8826 DUEL_DB=/home/asistenmuse/duel-python-data/duel.db \
+  setsid nohup python3 server.py > duel-8826.log 2>&1 < /dev/null &
+# API + frontend kini satu origin di :8826
+# publik: http://askala44.sman2mojokerto.sch.id:8826
+# tailnet: http://100.104.134.77:8826
 ```
 
 ## Catatan PWA

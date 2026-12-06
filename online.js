@@ -22,11 +22,11 @@
   var norm = function (s) { return String(s == null ? '' : s).trim().toLowerCase(); };
 
   /* ---------- API ---------- */
-  var API_BASE = (function () {
-    if (location.port === '8827') return ''; // disajikan langsung oleh server API
-    return 'http://117.102.75.4:8827'; // t310 :8826 / akses lain -> API publik r240
-  })();
-  var API_PUBLIC = 'http://117.102.75.4:8827';
+  // Urutan basis API: (1) same-origin dulu — otomatis benar di host/port mana
+  // pun server API berjalan; (2) URL kanonik publik; (3) tailnet t310.
+  var API_PUBLIC = 'http://askala44.sman2mojokerto.sch.id:8826';
+  var API_BASES = ['', API_PUBLIC, 'http://100.104.134.77:8826'];
+  var API_BASE = ''; // basis aktif; diisi api() setelah ada basis yang berhasil
   var ONLINE = false, ME = null, TOKEN = null, P2AUTH = null;
   try {
     var _a = JSON.parse(localStorage.getItem('duel-python:auth'));
@@ -36,30 +36,46 @@
   try { GUEST = localStorage.getItem('duel-python:guest') === '1'; } catch (e) {}
 
   function api(method, path, body, timeoutMs) {
-    var url = API_BASE + path;
-    var opts = { method: method, headers: { 'Content-Type': 'application/json' } };
-    if (TOKEN) opts.headers['Authorization'] = 'Bearer ' + TOKEN;
-    if (body !== undefined && body !== null) opts.body = JSON.stringify(body);
-    var ctrl = null, timer = null;
-    if (window.AbortController) {
-      ctrl = new AbortController();
-      opts.signal = ctrl.signal;
-      timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 12000);
-    }
-    return fetch(url, opts).then(function (r) {
-      if (timer) clearTimeout(timer);
-      return r.json().then(function (j) {
-        if (!r.ok) {
-          var err = new Error(j.error || ('HTTP ' + r.status));
-          err.status = r.status; err.data = j;
-          throw err;
-        }
-        return j;
+    // Coba basis berurutan; basis aktif yang sudah berhasil didahulukan.
+    // Hanya kegagalan jaringan / respons bukan-JSON yang lanjut ke basis
+    // berikut — error HTTP asli (validasi, 401, dst.) langsung dilempar.
+    var bases = API_BASE
+      ? [API_BASE].concat(API_BASES.filter(function (b) { return b !== API_BASE; }))
+      : API_BASES.slice();
+    var attempt = 0;
+    function tryNext() {
+      if (attempt >= bases.length) return Promise.reject(new Error('Server tidak terjangkau'));
+      var base = bases[attempt++];
+      var url = base + path;
+      var opts = { method: method, headers: { 'Content-Type': 'application/json' } };
+      if (TOKEN) opts.headers['Authorization'] = 'Bearer ' + TOKEN;
+      if (body !== undefined && body !== null) opts.body = JSON.stringify(body);
+      var ctrl = null, timer = null;
+      if (window.AbortController) {
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 12000);
+      }
+      return fetch(url, opts).then(function (r) {
+        if (timer) clearTimeout(timer);
+        return r.json().then(function (j) {
+          if (!r.ok) {
+            var err = new Error(j.error || ('HTTP ' + r.status));
+            err.status = r.status; err.data = j;
+            throw err;
+          }
+          API_BASE = base; // ingat basis yang berhasil (dipakai SSE juga)
+          return j;
+        }, function () {
+          return tryNext(); // respons bukan JSON (mis. halaman 404) -> basis berikut
+        });
+      }).catch(function (e) {
+        if (timer) clearTimeout(timer);
+        if (e && e.status) throw e; // error HTTP asli
+        return tryNext(); // gagal jaringan / timeout -> basis berikut
       });
-    }).catch(function (e) {
-      if (timer) clearTimeout(timer);
-      throw e;
-    });
+    }
+    return tryNext();
   }
   function saveAuth() {
     try {

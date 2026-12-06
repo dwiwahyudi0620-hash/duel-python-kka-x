@@ -1,20 +1,23 @@
-# Duel Python — Backend Online (r240, port 8827)
+# Duel Python — Backend Online (t310, port 8826)
 
 Server tunggal (Python stdlib saja, tanpa dependensi) yang melayani **frontend
 Duel (file statis yang sama)** + **API `/api/*`** dalam satu origin, supaya
 tidak ada masalah mixed content / CORS.
 
-URL publik: **http://117.102.75.4:8827** (butuh NAT forward dst-nat
-117.102.75.4:8827 → r240:8827 di MikroTik — per 6 Des 2026 port ini
-TERBLOKIR dari internet; dari LAN/Tailscale jalan normal).
+URL kanonik: **http://askala44.sman2mojokerto.sch.id:8826** (publik, sudah
+diteruskan ke t310 :8826); Tailscale http://100.104.134.77:8826; IP publik
+http://117.102.75.5:8826.
 
 ## Menjalankan
 
 ```bash
-cd /home/asistenmuse/duel-python
-setsid nohup python3 server.py > /home/asistenmuse/duel-python.log 2>&1 < /dev/null &
-# env opsional: DUEL_PORT=8827 DUEL_DB=/home/asistenmuse/duel-python-data/duel.db
-# DUEL_STATIC=/home/asistenmuse/duel-python (default: folder induk server.py)
+cd /home/asistenmuse/duel-python-kka-x
+cp server/server.py ./server.py   # server.py jalan dari root (STATIC_DIR = folder ini)
+mkdir -p /home/asistenmuse/duel-python-data
+DUEL_PORT=8826 DUEL_DB=/home/asistenmuse/duel-python-data/duel.db \
+  setsid nohup python3 server.py > duel-8826.log 2>&1 < /dev/null &
+# env: DUEL_PORT=8826 DUEL_DB=/home/asistenmuse/duel-python-data/duel.db
+# DUEL_STATIC=/home/asistenmuse/duel-python-kka-x (default: folder induk server.py)
 ```
 
 Proses tidak tahan reboot — catat PID dan hidupkan ulang setelah reboot.
@@ -80,4 +83,4 @@ seri, pertandingan, tantangan dimenangkan, streak terbaik).
 Bila API tidak terjangkau (mis. GitHub Pages HTTPS memblokir HTTP, atau
 offline), aplikasi tetap jalan: Duel di HP ini dengan profil lokal saja,
 plus pemberitahuan jelas dan tautan versi lengkap
-(http://117.102.75.4:8827).
+(http://askala44.sman2mojokerto.sch.id:8826).

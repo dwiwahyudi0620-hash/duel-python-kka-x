@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Duel Python KKA X — server API + frontend statis (stdlib saja).
 
-Menjalankan:  DUEL_PORT=8827 DUEL_DB=/home/asistenmuse/duel-python-data/duel.db \
+Menjalankan:  DUEL_PORT=8826 DUEL_DB=/home/asistenmuse/duel-python-data/duel.db \
                python3 server.py
-  (nohup: setsid nohup python3 server.py > duel-8827.log 2>&1 < /dev/null &)
+  (nohup: setsid nohup python3 server.py > duel-8826.log 2>&1 < /dev/null &)
 
 Arsitektur: SATU proses melayani frontend statis + /api/* di satu origin
-(http://117.102.75.4:8827) sehingga tidak ada masalah CORS/mixed-content
-untuk pemakaian utama. Salinan statis di t310 :8826 dan GitHub Pages memanggil
-API ini cross-origin (CORS allowlist di bawah; Pages HTTPS akan memblokir
-HTTP -> aplikasi jatuh ke mode lokal).
+(http://askala44.sman2mojokerto.sch.id:8826, t310) sehingga tidak ada masalah
+CORS/mixed-content untuk pemakaian utama. Salinan statis di GitHub Pages
+memanggil API ini cross-origin (CORS allowlist di bawah; Pages HTTPS akan
+memblokir HTTP -> aplikasi jatuh ke mode lokal).
 
 Fitur: registrasi/login (PBKDF2), profil & poin, papan peringkat,
 tantangan async (set soal sama, diverifikasi server), duel online real-time
@@ -51,9 +51,9 @@ USERNAME_RE = re.compile(r"^[A-Za-z0-9_]{3,20}$")
 CODE_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ"  # tanpa I, L, O agar kode mudah dibaca
 
 CORS_ORIGINS = [
-    "http://100.104.134.77:8826", "http://100.104.134.77:8827",
-    "http://100.119.41.63:8826", "http://100.119.41.63:8827",
-    "http://117.102.75.4:8826", "http://117.102.75.4:8827",
+    "http://askala44.sman2mojokerto.sch.id:8826",
+    "http://117.102.75.5:8826",
+    "http://100.104.134.77:8826",
     "https://dwiwahyudi0620-hash.github.io",
 ]
 
