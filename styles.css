@@ -149,3 +149,44 @@ footer.app{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 3
 .score-big{font-size:1.3rem}
 #playOpts .opt{margin:0}
 #screen-play .opts{margin-top:10px}
+
+/* ---------- arena tarik tambang ---------- */
+.tow{margin:0 0 12px}
+.tow-scene{max-width:900px;margin:0 auto;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(16,24,40,.08);background:#cfe8fa}
+.tow-scene-svg{display:block;width:100%;height:auto}
+.tow-meter{display:flex;align-items:center;gap:10px;max-width:900px;margin:8px auto 0}
+.tow-meter-label{font-weight:800;font-size:.9rem}
+.tow-ml-blue{color:var(--blue-dark)}
+.tow-ml-orange{color:var(--orange-dark)}
+.tow-track{position:relative;flex:1;height:12px;border-radius:999px;background:linear-gradient(90deg,var(--blue) 0%,#e2e8f0 50%,var(--orange) 100%);border:1px solid var(--border)}
+.tow-tick{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#fff;transform:translateX(-50%)}
+.tow-marker{position:absolute;top:50%;left:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #1b2433;transform:translate(-50%,-50%);transition:left .55s cubic-bezier(.2,.8,.3,1);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.tow-kid-inner{transform-box:fill-box;transform-origin:50% 100%}
+.tow.pull-blue .tow-char-blue .tow-kid-inner{animation:towLean .55s ease}
+.tow.pull-orange .tow-char-orange .tow-kid-inner{animation:towLean .55s ease}
+@keyframes towLean{0%{transform:rotate(0)}35%{transform:rotate(7deg)}100%{transform:rotate(0)}}
+.tow-jerk.pull-blue{animation:towJerkB .55s ease}
+.tow-jerk.pull-orange{animation:towJerkO .55s ease}
+@keyframes towJerkB{0%{transform:translateX(0)}35%{transform:translateX(-10px)}100%{transform:translateX(0)}}
+@keyframes towJerkO{0%{transform:translateX(0)}35%{transform:translateX(10px)}100%{transform:translateX(0)}}
+/* arena final di layar pemenang */
+.tow-final{margin:2px 0 12px}
+.tow-final-narasi{font-weight:800;font-size:1.05rem;margin:10px 0 2px}
+.tow-final-margin{margin:0 0 4px}
+.tow-final .tow-final-trophy{opacity:0}
+.tow-final.final-pull-blue .tow-final-char-blue .tow-kid-inner{animation:towPullHard 1.6s ease}
+.tow-final.final-pull-orange .tow-final-char-orange .tow-kid-inner{animation:towPullHard 1.6s ease}
+@keyframes towPullHard{0%{transform:rotate(0)}30%{transform:rotate(14deg)}70%{transform:rotate(11deg)}100%{transform:rotate(0)}}
+.tow-final.final-fall-blue .tow-final-char-blue .tow-kid-inner{animation:towFall .8s ease forwards}
+.tow-final.final-fall-orange .tow-final-char-orange .tow-kid-inner{animation:towFall .8s ease forwards}
+@keyframes towFall{0%{transform:translateX(0) rotate(0)}35%{transform:translateX(14px) rotate(28deg)}100%{transform:translateX(30px) rotate(76deg)}}
+.tow-final.final-celebrate-blue .tow-final-char-blue .tow-kid-inner,
+.tow-final.final-celebrate-orange .tow-final-char-orange .tow-kid-inner{animation:towJump .7s ease infinite}
+.tow-final.final-trophy-blue .tow-final-trophy-blue,
+.tow-final.final-trophy-orange .tow-final-trophy-orange{opacity:1;animation:towJump .7s ease infinite}
+.tow-final.final-draw .tow-kid-inner{animation:towLean .55s ease}
+@keyframes towJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+@media (max-width:640px){
+  .tow-meter-label{font-size:.8rem}
+  .tow-final-narasi{font-size:.95rem}
+}

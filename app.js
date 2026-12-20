@@ -19,7 +19,7 @@
   var norm = function (s) { return String(s == null ? '' : s).trim().toLowerCase(); };
   var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
   var BENTUK_LABEL = { PG: 'Pilihan Ganda', TEBAK_OUTPUT: 'Tebak Output', BS: 'Benar-Salah Kilat' };
-  var TOPIC_LABEL = { 'Python Dasar': 'Python Dasar', 'Selection (Percabangan)': 'Percabangan', 'Looping (Perulangan)': 'Perulangan', 'Array (List)': 'List', 'Fungsi': 'Fungsi' };
+  var TOPIC_LABEL = { 'Python Dasar': 'Python Dasar', 'Selection (Percabangan)': 'Percabangan', 'Looping (Perulangan)': 'Perulangan', 'Array (List)': 'List', 'Fungsi': 'Fungsi', 'PID Merah Putih': 'PID Merah Putih' };
 
   /* ---------- penyimpanan ---------- */
   function loadJSON(key, fb) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fb : v; } catch (e) { return fb; } }

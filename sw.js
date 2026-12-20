@@ -1,11 +1,12 @@
 /* Service worker — cache-first agar bisa dipakai offline.
    Hanya aktif di HTTPS (atau localhost). Di HTTP biasa browser
    tidak mendaftarkan service worker; aplikasi tetap jalan sebagai web app. */
-var CACHE = 'duel-python-kka-x-v4';
+var CACHE = 'duel-python-kka-x-v7';
 var ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './tow.js',
   './app.js',
   './online.js',
   './questions.json',

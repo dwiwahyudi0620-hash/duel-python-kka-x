@@ -1495,5 +1495,290 @@
   "source": "baru",
   "max_sim": 0.477,
   "closest_bank": "Fungsi yang digunakan untuk menghitung jumlah data dalam list adalah ..."
+ },
+ {
+  "id": "DUEL-110",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Apa kepanjangan dari PID?",
+  "options": [
+   "Pembelajaran Interaktif Digital",
+   "Papan Interaktif Digital",
+   "Perangkat Informasi Digital",
+   "Program Interaktif Digital",
+   "Papan Informasi Digital"
+  ],
+  "answer": "B",
+  "explanation": "PID adalah Papan Interaktif Digital, atau Interactive Flat Panel (IFP) — layar sentuh besar untuk pembelajaran interaktif.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-111",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "PID Merah Putih adalah PID yang berasal dari...",
+  "options": [
+   "Pembelian mandiri oleh sekolah",
+   "Bantuan CSR perusahaan",
+   "Bantuan Pemerintah Direktorat SMA Tahun Anggaran 2025",
+   "Bantuan pemerintah daerah",
+   "Sumbangan alumni"
+  ],
+  "answer": "C",
+  "explanation": "Menurut panduan verifikasi Direktorat SMA 2026, PID Merah Putih adalah PID dari Bantuan Pemerintah Direktorat SMA TA 2025; PID dari sumber lain dicatat sebagai 'PID selain Merah Putih'.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-112",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Salah satu model PID Merah Putih yang dipakai dalam materi pelatihan resmi Kemendikdasmen adalah...",
+  "options": [
+   "Hisense 75WM61FE",
+   "Samsung 55 inci",
+   "LG 65 inci",
+   "Xiaomi 43 inci",
+   "Polytron 50 inci"
+  ],
+  "answer": "A",
+  "explanation": "Materi pelatihan resmi memakai Hisense 75WM61FE (layar 75 inci, 4K UHD, RAM 16 GB, penyimpanan 256 GB, Android 13). Tiap sekolah tetap perlu memeriksa label model perangkatnya sendiri.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-113",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Aplikasi apa di PID yang dipakai guru untuk menulis dan menggambar langsung di layar?",
+  "options": [
+   "ScreenShare",
+   "Browser",
+   "Kalkulator",
+   "Whiteboard",
+   "Galeri foto"
+  ],
+  "answer": "D",
+  "explanation": "Aplikasi Whiteboard dipakai untuk menulis dengan stylus atau jari, menggambar, lalu menyimpan hasilnya sebagai PDF atau membagikannya lewat QR Code.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-114",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Fitur apa yang memungkinkan guru membagikan hasil catatan Whiteboard ke HP siswa?",
+  "options": [
+   "HDMI OUT",
+   "QR Code Sharing",
+   "Bluetooth",
+   "USB Touch",
+   "Side Button"
+  ],
+  "answer": "B",
+  "explanation": "QR Code Sharing menampilkan kode QR yang dipindai siswa dengan HP untuk membuka dan menyimpan hasil catatan.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-115",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Agar tampilan laptop muncul DI PID dan bisa disentuh dari PID, selain kabel HDMI diperlukan kabel...",
+  "options": [
+   "Kabel LAN",
+   "Kabel VGA",
+   "Kabel audio 3,5 mm",
+   "Kabel power tambahan",
+   "USB Type-A ke Type-B (USB Touch)"
+  ],
+  "answer": "E",
+  "explanation": "HDMI mengirim gambar dan suara; kabel USB Type-A ke Type-B (USB Touch) meneruskan sentuhan dari PID ke laptop sehingga laptop bisa dikendalikan dari layar PID.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-116",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Empat prinsip pembelajaran digital menurut BBPMP Jawa Timur adalah...",
+  "options": [
+   "Cepat, Murah, Mudah, Menarik",
+   "Online, Offline, Hybrid, Blended",
+   "Interaktif, Kolaboratif, Kreatif, Bermakna",
+   "Visual, Audio, Kinestetik, Digital",
+   "Efektif, Efisien, Ekonomis, Elegan"
+  ],
+  "answer": "C",
+  "explanation": "Empat prinsip TP2 BBPMP Jatim: INTERAKTIF, KOLABORATIF, KREATIF, BERMAKNA.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-117",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Struktur program Implementasi Digitalisasi Pembelajaran (Bimtek BOS Kinerja) total 8 JP. Blok terbesarnya adalah...",
+  "options": [
+   "Simulasi Media Interaktif (5 JP)",
+   "Kebijakan (1 JP)",
+   "Paparan RTL (1 JP)",
+   "Pengisian LK Implementasi (1 JP)",
+   "Penutup (1 JP)"
+  ],
+  "answer": "A",
+  "explanation": "Struktur 8 JP: Kebijakan 1, Paparan RTL 1, Simulasi Media Interaktif 5, Pengisian LK Implementasi 1. Simulasi media (5 JP) adalah blok terbesar — peserta memaparkan dan mensimulasikan media, lalu dinilai peserta lain.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-118",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Dalam simulasi media interaktif, peserta lain menilai dengan aplikasi...",
+  "options": [
+   "Google Forms",
+   "Moodle",
+   "SIMPEL-Digi",
+   "LK Observasi MPI (25 indikator)",
+   "ExAdmind"
+  ],
+  "answer": "D",
+  "explanation": "Penilaian simulasi media memakai aplikasi LK Observasi MPI (25 indikator), dan peserta lain berperan sebagai murid saat simulasi berlangsung.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-119",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "Alur Paparan RTL (Rencana Tindak Lanjut) resmi yang benar adalah...",
+  "options": [
+   "Solusi → hambatan → diskusi → hasil → rekomendasi",
+   "Hasil RTL → diskusi → hambatan → solusi → rekomendasi",
+   "Diskusi → hasil → solusi → hambatan → rekomendasi",
+   "Hambatan → solusi → hasil → diskusi → rekomendasi",
+   "Rekomendasi → hasil → diskusi → hambatan → solusi"
+  ],
+  "answer": "B",
+  "explanation": "Alur resmi 5 langkah: paparan hasil RTL → diskusi → identifikasi hambatan → solusi → rekomendasi tindak lanjut.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-120",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Model SAMR mengajak guru bergerak dari sekadar mengganti kertas menjadi PDF (Substitution) menuju...",
+  "options": [
+   "Menghapus semua buku",
+   "Mengganti guru dengan video",
+   "Membeli perangkat yang lebih mahal",
+   "Mengurangi jam pelajaran",
+   "Augmentation / Modification"
+  ],
+  "answer": "E",
+  "explanation": "Target SAMR: tidak berhenti di Substitution (mengganti kertas jadi PDF), tetapi naik ke Augmentation/Modification — teknologi benar-benar mengubah dan meningkatkan tugas belajar.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-121",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Agar digitalisasi bisa ditiru sekolah lain, tiga unsur inti menurut paket digitalisasi SMAN 2 adalah...",
+  "options": [
+   "Satu server mahal + satu proyektor + satu printer",
+   "Satu akun Google + satu HP + satu WiFi",
+   "Satu LMS + satu aplikasi monitoring + satu siklus SPMI yang terdokumentasi",
+   "Satu lab komputer + satu teknisi + satu operator",
+   "Satu aplikasi berbayar + satu konsultan + satu vendor"
+  ],
+  "answer": "C",
+  "explanation": "Model yang bisa ditiru: (1) satu LMS — Moodle, open source, guru punya course sendiri; (2) satu aplikasi monitoring — SIMPEL-Digi/ExAdmind; (3) satu siklus SPMI terdokumentasi (LK-1 → kegiatan → monev → LK-2).",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-122",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Fitur Multi Pen pada PID memungkinkan...",
+  "options": [
+   "Dua pengguna menulis bersamaan di area berbeda",
+   "Satu pena untuk semua warna",
+   "Tulisan terhapus otomatis",
+   "Mencetak langsung dari papan",
+   "Merekam suara guru"
+  ],
+  "answer": "A",
+  "explanation": "Multi Pen memungkinkan dua pengguna menulis bersamaan di area berbeda (misalnya dua siswa menyelesaikan soal berbeda) memakai dua stylus.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-123",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Mudah",
+  "stem": "Fitur Smart Shape pada Whiteboard PID berguna untuk...",
+  "options": [
+   "Mengubah warna latar secara otomatis",
+   "Memperbesar layar",
+   "Menghubungkan PID ke internet",
+   "Mengenali coretan tangan menjadi bentuk geometri yang rapi",
+   "Menyimpan hasil ke cloud"
+  ],
+  "answer": "D",
+  "explanation": "Smart Shape mengenali coretan tangan (misalnya persegi atau segitiga) dan mengubahnya menjadi bentuk geometri yang rapi — berguna saat menggambar bangun datar.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
+ },
+ {
+  "id": "DUEL-124",
+  "topik": "PID Merah Putih",
+  "bentuk": "PG",
+  "level": "Sedang",
+  "stem": "LK Implementasi Digitalisasi (KS) diisi oleh Kepala Sekolah melalui aplikasi...",
+  "options": [
+   "lk-observasi-mpi-2026.netlify.app",
+   "lkdigit2026-implementasi.netlify.app",
+   "Moodle",
+   "SIMPEL-Digi",
+   "Google Drive"
+  ],
+  "answer": "B",
+  "explanation": "LK Implementasi Digitalisasi (KS) diisi Kepala Sekolah melalui lkdigit2026-implementasi.netlify.app; sedangkan LK Observasi MPI dipakai peserta untuk menilai simulasi media.",
+  "source": "boskin-digitalisasi-2026",
+  "max_sim": 0,
+  "closest_bank": ""
  }
 ]

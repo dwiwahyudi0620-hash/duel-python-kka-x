@@ -128,6 +128,85 @@
     </div>
     <div class="timerbar"><i id="timerFill"></i></div>
     <div class="timertext" id="timerText">20 dtk</div>
+    <!-- ARENA TARIK TAMBANG -->
+    <div class="tow" id="towArena">
+      <div class="tow-scene">
+        <svg class="tow-scene-svg" viewBox="0 0 900 300" role="img" aria-label="Arena tarik tambang: Tim Biru melawan Tim Oranye">
+          <defs>
+            <linearGradient id="towSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a8d4f5"/>
+              <stop offset="1" stop-color="#e6f3fd"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="900" height="250" fill="url(#towSky)"/>
+          <circle cx="815" cy="48" r="26" fill="#fde68a"/>
+          <g stroke="#fde68a" stroke-width="5" stroke-linecap="round">
+            <line x1="815" y1="8" x2="815" y2="18"/><line x1="815" y1="78" x2="815" y2="88"/>
+            <line x1="775" y1="48" x2="785" y2="48"/><line x1="845" y1="48" x2="855" y2="48"/>
+          </g>
+          <g fill="#ffffff" opacity="0.92">
+            <ellipse cx="150" cy="52" rx="46" ry="16"/><ellipse cx="180" cy="42" rx="34" ry="14"/>
+            <ellipse cx="420" cy="36" rx="40" ry="13"/><ellipse cx="445" cy="28" rx="28" ry="11"/>
+            <ellipse cx="640" cy="62" rx="42" ry="14"/>
+          </g>
+          <!-- gedung sekolah -->
+          <g>
+            <rect x="330" y="130" width="240" height="120" fill="#fff3d6" stroke="#e3cf9f" stroke-width="2"/>
+            <path d="M315,132 L450,96 L585,132 Z" fill="#b45309"/>
+            <line x1="450" y1="96" x2="450" y2="70" stroke="#64748b" stroke-width="3"/>
+            <path d="M450,70 L480,78 L450,86 Z" fill="#dc2626"/>
+            <rect x="436" y="202" width="28" height="48" fill="#92400e" rx="3"/>
+            <g fill="#bfdbfe" stroke="#93c5fd" stroke-width="2">
+              <rect x="348" y="150" width="30" height="28" rx="3"/>
+              <rect x="392" y="150" width="30" height="28" rx="3"/>
+              <rect x="478" y="150" width="30" height="28" rx="3"/>
+              <rect x="522" y="150" width="30" height="28" rx="3"/>
+              <rect x="352" y="196" width="26" height="26" rx="3"/>
+              <rect x="522" y="196" width="26" height="26" rx="3"/>
+            </g>
+          </g>
+          <!-- pohon -->
+          <g>
+            <rect x="96" y="182" width="14" height="68" fill="#92400e"/>
+            <circle cx="103" cy="162" r="38" fill="#22c55e"/><circle cx="72" cy="182" r="26" fill="#16a34a"/><circle cx="136" cy="182" r="26" fill="#4ade80"/>
+            <rect x="792" y="182" width="14" height="68" fill="#92400e"/>
+            <circle cx="799" cy="162" r="38" fill="#22c55e"/><circle cx="768" cy="182" r="26" fill="#16a34a"/><circle cx="832" cy="182" r="26" fill="#4ade80"/>
+          </g>
+          <rect x="0" y="238" width="900" height="12" fill="#16a34a" opacity="0.45"/>
+          <!-- lapangan -->
+          <rect x="0" y="250" width="900" height="50" fill="#eac88f"/>
+          <rect x="0" y="284" width="900" height="16" fill="#dfb26f"/>
+          <g>
+            <circle cx="24" cy="288" r="6" fill="#ec4899"/><circle cx="44" cy="292" r="5" fill="#facc15"/><circle cx="64" cy="288" r="6" fill="#a855f7"/>
+            <circle cx="836" cy="288" r="6" fill="#a855f7"/><circle cx="856" cy="292" r="5" fill="#facc15"/><circle cx="876" cy="288" r="6" fill="#ec4899"/>
+          </g>
+          <!-- garis tengah -->
+          <line x1="450" y1="140" x2="450" y2="250" stroke="#ffffff" stroke-width="4" stroke-dasharray="10 8" opacity="0.9"/>
+          <!-- tali + pemain (bergerak mengikuti selisih skor) -->
+          <g class="tow-jerk" id="towJerk">
+            <g id="towRopeGroup">
+              <g transform="translate(200,82)" style="color:#2563eb" class="tow-char tow-char-blue">
+                <g class="tow-kid-inner"><use href="#towKid" width="120" height="170"/></g>
+              </g>
+              <g transform="translate(700,82) scale(-1,1)" style="color:#ea580c" class="tow-char tow-char-orange">
+                <g class="tow-kid-inner"><use href="#towKid" width="120" height="170"/></g>
+              </g>
+              <line x1="190" y1="150" x2="710" y2="150" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/>
+              <g>
+                <path d="M450,150 L436,136 L436,164 Z" fill="#dc2626"/>
+                <path d="M450,150 L464,136 L464,164 Z" fill="#dc2626"/>
+                <circle cx="450" cy="150" r="5" fill="#b91c1c"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="tow-meter" aria-hidden="true">
+        <span class="tow-meter-label tow-ml-blue">B</span>
+        <div class="tow-track"><span class="tow-tick"></span><div class="tow-marker" id="towMarker"></div></div>
+        <span class="tow-meter-label tow-ml-orange">O</span>
+      </div>
+    </div>
     <div class="qbox">
       <div id="duelStem"></div>
     </div>
@@ -164,6 +243,17 @@
     <div class="card center">
       <div class="confetti" id="confetti" aria-hidden="true"></div>
       <h2 id="winnerTitle">TIM BIRU MENANG!</h2>
+      <!-- ARENA FINAL TARIK TAMBANG (SVG dikloning dari arena duel oleh tow.js) -->
+      <div class="tow tow-final" id="towFinal">
+        <div class="tow-scene" id="towFinalScene"></div>
+        <div class="tow-meter" aria-hidden="true">
+          <span class="tow-meter-label tow-ml-blue">B</span>
+          <div class="tow-track"><span class="tow-tick"></span><div class="tow-marker" id="towFinalMarker"></div></div>
+          <span class="tow-meter-label tow-ml-orange">O</span>
+        </div>
+        <p class="tow-final-narasi" id="towFinalNarasi"></p>
+        <p class="tow-final-margin muted" id="towFinalMargin"></p>
+      </div>
       <div class="finalscores">
         <div class="fscore blue"><span id="fNamaBiru">Tim Biru</span><b id="fSkorBiru">0</b></div>
         <div class="fscore orange"><span id="fNamaOranye">Tim Oranye</span><b id="fSkorOranye">0</b></div>
@@ -389,7 +479,37 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+<!-- Definisi karakter tarik tambang (dipakai arena + layar pemenang) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="towKid" viewBox="0 0 120 170">
+      <line x1="62" y1="98" x2="34" y2="152" stroke="#1e3a5f" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="29" cy="159" rx="13" ry="7" fill="#334155"/>
+      <path d="M62,98 L88,126 L93,152" fill="none" stroke="#1e3a5f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="98" cy="159" rx="13" ry="7" fill="#334155"/>
+      <rect x="54" y="50" width="27" height="56" rx="11" fill="currentColor" transform="rotate(8 67 78)"/>
+      <line x1="72" y1="58" x2="108" y2="67" stroke="#f6c89f" stroke-width="9" stroke-linecap="round"/>
+      <line x1="72" y1="68" x2="110" y2="76" stroke="#f6c89f" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="72" cy="58" r="6" fill="currentColor"/>
+      <circle cx="72" cy="68" r="6" fill="currentColor"/>
+      <circle cx="110" cy="70" r="6.5" fill="#f6c89f"/>
+      <circle cx="112" cy="78" r="6.5" fill="#f6c89f"/>
+      <circle cx="58" cy="30" r="19" fill="#f6c89f"/>
+      <path d="M40.5,26 A19,19 0 0 1 75.5,26 Z" fill="#3f2d20"/>
+      <circle cx="58" cy="11" r="4" fill="#3f2d20"/>
+      <rect x="40" y="26" width="37" height="7" rx="3" fill="currentColor"/>
+      <path d="M41,28 L27,22 L30,31 Z" fill="currentColor"/>
+      <path d="M41,31 L28,36 L31,29 Z" fill="currentColor"/>
+      <circle cx="60" cy="36" r="2" fill="#1f2937"/>
+      <circle cx="70" cy="36" r="2" fill="#1f2937"/>
+      <path d="M60,43 Q65,48 71,43" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="50" cy="42" r="3" fill="#f472b6" opacity="0.55"/>
+      <circle cx="75" cy="42" r="3" fill="#f472b6" opacity="0.55"/>
+    </symbol>
+  </defs>
+</svg>
 <script src="./app.js"></script>
 <script src="./online.js"></script>
+<script src="./tow.js"></script>
 </body>
 </html>
