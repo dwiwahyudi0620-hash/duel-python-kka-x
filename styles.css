@@ -190,3 +190,108 @@ footer.app{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 3
   .tow-meter-label{font-size:.8rem}
   .tow-final-narasi{font-size:.95rem}
 }
+
+/* ---------- PID / layar besar landscape (75 inci 4K, kelas) ----------
+   Skala mengikuti lebar layar: di 1920px pertanyaan ±37px, pilihan ±28px;
+   di 3840px dua kali lipat. Layar duel diusahakan tanpa scroll. */
+@media (min-width:1200px) and (orientation:landscape){
+  .wrap{max-width:96vw;padding:0 1vw 2vh}
+  header.app{padding:1vh 0}
+  header.app h1{font-size:1.6vw}
+  header.app .sub{font-size:1vw}
+  .topbar{margin-top:.6vh;gap:.5vw}
+  .toolbtn{font-size:1vw;padding:.7vh 1vw;min-height:4.6vh;border-radius:.6vw}
+  .card{padding:1.6vh 1.2vw;margin:1.2vh 0;border-radius:1vw}
+  .card h2{font-size:1.7vw}
+  .card li,.card p{font-size:1.15vw}
+  .btn{font-size:1.2vw;padding:1.4vh 1.6vw;border-radius:.8vw;min-height:6vh}
+  .btn.big{font-size:1.6vw;padding:1.8vh 2vw;min-height:8vh}
+  label.f{font-size:1vw}
+  select.f,input.f{font-size:1.2vw;padding:1.2vh 1vw;min-height:6vh;border-radius:.6vw}
+  .modebtn{font-size:1.3vw;padding:2vh .6vw;min-height:9vh;border-radius:.8vw}
+  .countdown-big{font-size:14vw;margin:6vh 0 0}
+  #screen-countdown p{font-size:1.8vw}
+  .banner{font-size:1.05vw;padding:1.2vh 1.2vw}
+  footer.app{font-size:.95vw}
+  /* layar duel: header ringkas, banner & footer disembunyikan agar tanpa scroll */
+  body:has(#screen-duel:not(.hidden)) header.app{padding:.5vh 0}
+  body:has(#screen-duel:not(.hidden)) header.app .wrap{display:flex;align-items:center;gap:1.2vw}
+  body:has(#screen-duel:not(.hidden)) header.app h1{font-size:1.35vw;white-space:nowrap}
+  body:has(#screen-duel:not(.hidden)) header.app .sub{display:none}
+  body:has(#screen-duel:not(.hidden)) .topbar{margin-top:0;flex-wrap:nowrap}
+  body:has(#screen-duel:not(.hidden)) .toolbtn{min-height:4vh;padding:.4vh .8vw}
+  body:has(#screen-duel:not(.hidden)) .banner,
+  body:has(#screen-duel:not(.hidden)) footer.app{display:none}
+  .dueltop{margin:.8vh 0 .5vh;gap:.5vw}
+  .pill{font-size:1.05vw;padding:.35vh 1vw}
+  .timerbar{height:1.4vh}
+  .timertext{font-size:1.7vw;margin:.2vh 0 .4vh;line-height:1.15}
+  .tow{margin:0 0 .6vh}
+  .tow-scene{width:54vh;max-width:60vw;margin:0 auto;border-radius:1vw;border-width:2px}
+  .tow-meter{width:54vh;max-width:60vw;margin:.5vh auto 0;gap:.6vw}
+  .tow-meter-label{font-size:1.1vw}
+  .tow-track{height:1.3vh}
+  .tow-marker{width:2.6vh;height:2.6vh;border-width:.35vh}
+  .qbox{padding:1.2vh 1.4vw;margin:0 0 .8vh;border-radius:1vw;border-width:2px}
+  .qbox .stem-text{font-size:1.95vw;line-height:1.3;color:#0b1220}
+  .qbox pre{font-size:1.4vw;line-height:1.45;padding:1vh 1vw;margin:.7vh 0;border-radius:.7vw}
+  .duelgrid{gap:1vw}
+  .panel{padding:1vh 1vw;border-width:3px;border-radius:1vw;
+    display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:1vw}
+  .pname{font-size:1.5vw}
+  .pscore{font-size:2.6vw;line-height:1}
+  .pstreak{font-size:1.1vw;min-height:0;text-align:right}
+  .pstatus{grid-column:1/-1;font-size:1.05vw;color:#334155;min-height:1.25em;margin:0 0 .5vh}
+  .rebut{grid-column:1/-1;min-height:9vh;font-size:2.1vw;border-radius:.9vw}
+  .opts{grid-column:1/-1;gap:.7vh;margin-top:.8vh}
+  .opts .opt{min-height:6.3vh;font-size:1.45vw;font-weight:700;padding:.6vh 1vw;
+    border-width:3px;border-radius:.8vw;color:#0b1220;gap:.8vw}
+  .opts .opt .key{flex:0 0 2.6vw;height:2.6vw;font-size:1.25vw;background:#e2e8f0;color:#0b1220}
+  .opts .opt:disabled{color:#0b1220;opacity:1}
+  .opts .opt.bs{font-size:1.8vw;min-height:7vh}
+  #btnBatalDuel{min-height:4.5vh;font-size:1vw;margin-top:.7vh!important}
+  #revealBox h2{font-size:1.8vw}
+  #revealBox p{font-size:1.3vw}
+  #winnerTitle{font-size:3.2vw}
+  .fscore b{font-size:4vw}
+  .fscore span{font-size:1.4vw}
+  .tow-final-narasi{font-size:1.6vw}
+  .roomcode{font-size:3.4vw}
+  .tbl{font-size:1.15vw}
+}
+@media (min-width:1200px) and (orientation:landscape){
+  /* arena di kiri, pertanyaan di kanan: hemat tinggi, tanpa scroll */
+  #screen-duel:not(.hidden){display:grid;grid-template-columns:32vw 1fr;column-gap:1vw;
+    grid-template-areas:"top top" "timer timer" "ttime ttime" "tow q" "panels panels" "reveal reveal" "batal batal"}
+  #screen-duel .dueltop{grid-area:top}
+  #screen-duel .timerbar{grid-area:timer}
+  #screen-duel .timertext{grid-area:ttime}
+  #screen-duel .tow{grid-area:tow;margin:0}
+  #screen-duel .tow-scene,#screen-duel .tow-meter{width:100%;max-width:none}
+  #screen-duel .qbox{grid-area:q;margin:0;height:100%;display:flex;flex-direction:column;justify-content:center}
+  #screen-duel .duelgrid{grid-area:panels;margin-top:.8vh}
+  #screen-duel #revealBox{grid-area:reveal}
+  #screen-duel #btnBatalDuel{grid-area:batal}
+  .qbox .stem-text{font-size:1.85vw}
+  .qbox pre{font-size:1.3vw}
+  .rebut{min-height:8vh}
+  .opts .opt{min-height:5.9vh}
+}
+@media (min-width:1200px) and (orientation:landscape){
+  #screen-duel:not(.hidden){grid-template-columns:28vw 1fr;
+    grid-template-areas:"top ttime" "timer timer" "tow q" "panels panels" "reveal reveal" "batal batal"}
+  #screen-duel .timertext{text-align:right;margin:0}
+  body:has(#screen-duel:not(.hidden)) #btnRiwayat,
+  body:has(#screen-duel:not(.hidden)) #btnPanduan{display:none}
+  .panel{row-gap:.3vh}
+  .pstatus{grid-column:3;text-align:right;margin:0}
+  .rebut{min-height:7.4vh}
+  .opts{gap:.55vh;margin-top:.6vh}
+  .opts .opt{min-height:5.35vh;padding:.35vh 1vw}
+  .opts .opt .key{flex-basis:2vw;height:2vw}
+}
+
+/* Countdown jawab 5 detik — besar untuk PID 75 inci */
+.answer-countdown{text-align:center;font-weight:900;color:#b91c1c;background:#fef2f2;border:4px solid #b91c1c;border-radius:18px;padding:.15em .4em;margin:.2em auto .35em;width:fit-content;font-size:clamp(34px,4.2vw,84px);line-height:1.1;font-variant-numeric:tabular-nums;animation:anspulse .5s ease-in-out infinite alternate}
+.answer-countdown.low{background:#b91c1c;color:#fff}
+@keyframes anspulse{from{transform:scale(1)}to{transform:scale(1.05)}}

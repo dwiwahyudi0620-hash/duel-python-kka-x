@@ -103,10 +103,10 @@
     <div class="card">
       <h2>Aturan Skor</h2>
       <ul>
-        <li><b>Rebut:</b> tekan tombol REBUT secepatnya — yang lebih dulu menekan berhak menjawab.</li>
+        <li><b>Rebut:</b> tekan REBUT hanya bila sudah yakin — waktu menjawab <b>maksimal 5 detik</b>; bila sisa timer utama kurang dari 5 detik, waktu menjawab mengikuti sisa itu.</li>
         <li><b>Benar:</b> +100 poin. <b>Bonus kecepatan:</b> sampai +50 (makin cepat, makin besar).</li>
         <li><b>Bonus streak:</b> +25 setiap jawaban benar beruntun ke-3 dan seterusnya.</li>
-        <li><b>Salah:</b> 0 poin, terkunci, dan lawan boleh <b>mencuri</b> dengan sisa waktu.</li>
+        <li><b>Salah / waktu menjawab habis:</b> 0 poin, terkunci dan tidak boleh REBUT lagi pada soal yang sama. Timer utama berjalan lagi dari sisa terakhir, lawan boleh REBUT mengikuti sisa itu.</li>
         <li><b>Waktu habis:</b> tidak ada yang mendapat poin di ronde itu.</li>
       </ul>
       <p class="small muted">Soal latihan paralel (mirip kisi-kisi ASAS, bukan soal ujian). 82 soal terverifikasi.</p>
@@ -128,6 +128,7 @@
     </div>
     <div class="timerbar"><i id="timerFill"></i></div>
     <div class="timertext" id="timerText">20 dtk</div>
+    <div class="answer-countdown hidden" id="answerCountdown" role="timer" aria-live="assertive">⏱ JAWAB! 5</div>
     <!-- ARENA TARIK TAMBANG -->
     <div class="tow" id="towArena">
       <div class="tow-scene">
@@ -467,8 +468,8 @@
     <ol>
       <li>Buka tautan game ini di browser IFP (layar sentuh), lalu tekan <b>Layar Penuh</b>.</li>
       <li>Dua siswa/kelompok berdiri di kiri-kanan layar: kiri = Tim Biru, kanan = Tim Oranye.</li>
-      <li>Soal muncul di tengah. Siapa paling cepat menekan <b>REBUT</b>, dia yang menjawab.</li>
-      <li>Jawaban salah = terkunci; lawan boleh mencuri dengan sisa waktu.</li>
+      <li>Soal muncul di tengah. Siapa menekan <b>REBUT</b> harus menjawab dalam <b>maksimal 5 detik</b> (bila sisa timer utama kurang dari 5 detik, mengikuti sisa itu) — jangan menekan sebelum yakin.</li>
+      <li>Salah atau waktu menjawab habis = terkunci pada soal itu; timer utama lanjut dari sisa terakhir dan lawan boleh REBUT mengikuti sisa itu.</li>
       <li>Setelah jawaban benar/salah, layar pembahasan muncul — gunakan untuk membahas bersama kelas sebelum lanjut ke ronde berikutnya.</li>
       <li>Saran pembagian kelompok: giliran juru jawab tiap ronde, supaya semua anggota ikut berpikir.</li>
       <li>Mode <b>Solo vs Bot</b> untuk latihan mandiri: Bot menjawab 2–6 detik setelah soal muncul, peluang benar sekitar 65%.</li>

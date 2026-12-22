@@ -129,6 +129,7 @@
       questions: [], round: 0, scores: [0, 0], streaks: [0, 0],
       phase: 'idle', turn: null, locked: [false, false],
       roundEndsAt: 0, timerH: null, botRebutH: null, botAnswerH: null,
+      mainLeftMs: 0, answerMs: 0, answerEndsAt: 0, answerTimerH: null,
       suddenDeath: false, sdWinner: null, usedIds: {}, roundPoints: [0, 0], roundNote: '',
       log: [] // jejak jawaban per ronde (untuk verifikasi server mode online)
     };
@@ -215,6 +216,9 @@
     G.roundPoints = [0, 0];
     G.roundNote = '';
     G.sdWinner = null;
+    G.mainLeftMs = G.timePer * 1000;
+    G.answerEndsAt = 0;
+    hideAnswerCountdown();
     G.picked0 = undefined;
     G.picked1 = undefined;
     var q = curQ();
@@ -246,12 +250,12 @@
       var status = '';
       var rebutDisabled = true, optsDisabled = true;
       if (G.phase === 'rebut') {
-        status = 'Siap merebut…';
-        rebutDisabled = (G.mode === 'solo' && side === 1);
+        status = G.locked[side] ? '🔒 Terkunci — tidak boleh REBUT soal ini' : 'Siap merebut… (jawab maks 5 detik!)';
+        rebutDisabled = G.locked[side] || (G.mode === 'solo' && side === 1);
       } else if (G.phase === 'answer' || G.phase === 'steal') {
         if (G.turn === side) { status = '✏️ Giliran menjawab!'; optsDisabled = false; }
         else if (G.locked[side]) { status = '🔒 Terkunci (jawaban salah)'; }
-        else { status = G.phase === 'steal' ? 'Menunggu lawan mencuri…' : 'Menunggu lawan menjawab…'; }
+        else { status = 'Menunggu lawan menjawab (maks 5 detik)…'; }
       } else if (G.phase === 'reveal') {
         status = G.locked[side] ? '🔒 Terkunci' : '';
       }
@@ -293,8 +297,47 @@
     tick();
     G.timerH = setInterval(tick, 100);
   }
+  var ANSWER_MS = 5000;
+  /* Tampilkan sisa tanpa pembulatan naik: di bawah 1 detik tampil 0,9 dst. */
+  function fmtDetik(ms) {
+    if (ms >= 1000) return String(Math.ceil(ms / 1000));
+    return (Math.max(0, ms) / 1000).toFixed(1).replace('.', ',');
+  }
+  function hideAnswerCountdown() {
+    var el = $('#answerCountdown');
+    if (el) el.classList.add('hidden');
+  }
+  function startAnswerTimer() {
+    clearInterval(G.answerTimerH);
+    var el = $('#answerCountdown');
+    var tick = function () {
+      var left = G.answerEndsAt - Date.now();
+      var sec = fmtDetik(left);
+      if (el) {
+        el.classList.remove('hidden');
+        el.textContent = '⏱ JAWAB! ' + sec;
+        el.classList.toggle('low', left < 2000);
+      }
+      $('#timerFill').style.width = Math.max(0, left / (G.answerMs || ANSWER_MS) * 100) + '%';
+      $('#timerFill').parentElement.classList.toggle('low', left < 2000);
+      $('#timerText').textContent = 'Waktu menjawab: ' + sec + ' dtk (timer utama berhenti di ' +
+        fmtDetik(G.mainLeftMs) + ' dtk)';
+      if (left <= 0) {
+        clearInterval(G.answerTimerH);
+        onAnswerTimeout();
+      }
+    };
+    tick();
+    G.answerTimerH = setInterval(tick, 100);
+  }
+  function resumeMainTimer() {
+    hideAnswerCountdown();
+    G.roundEndsAt = Date.now() + G.mainLeftMs;
+    startTimer();
+  }
   function stopTimers() {
     clearInterval(G.timerH);
+    clearInterval(G.answerTimerH);
     clearTimeout(G.botRebutH);
     clearTimeout(G.botAnswerH);
   }
@@ -306,12 +349,22 @@
   function onRebut(side) {
     if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return; // duel online dikendalikan online.js
     if (!G || G.phase !== 'rebut') return;
-    if (G.mode === 'solo' && side === 1) return;
+    if (G.locked[side]) return;
+    if (G.mode === 'solo' && side === 1 && G.locked[1]) return;
     clearBotTimers();
+    G.mainLeftMs = Math.max(0, G.roundEndsAt - Date.now());
+    if (G.mainLeftMs <= 0) { onTimeout(); return; }
+    clearInterval(G.timerH);
     G.phase = 'answer';
     G.turn = side;
+    /* Waktu menjawab = yang lebih kecil: maks 5 detik, atau sisa timer
+       utama bila sisa itu kurang dari 5 detik (tanpa pembulatan naik). */
+    G.answerMs = Math.min(ANSWER_MS, G.mainLeftMs);
+    G.answerEndsAt = Date.now() + G.answerMs;
     snd('rebut');
     renderPanels();
+    startAnswerTimer();
+    if (G.mode === 'solo' && side === 1) scheduleBotAnswer(Math.min(900 + Math.random() * 800, Math.max(150, G.answerMs * 0.7)));
   }
   function onAnswer(side, idx) {
     if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return; // duel online dikendalikan online.js
@@ -322,10 +375,9 @@
     var ci = correctIndex(q);
     G['picked' + side] = idx;
     if (!G.log) G.log = [];
-    G.log.push({ round: G.round, qid: q.id, actor: side, chosen: idx, time_left_ms: Math.max(0, G.roundEndsAt - Date.now()) });
+    G.log.push({ round: G.round, qid: q.id, actor: side, chosen: idx, time_left_ms: G.mainLeftMs });
     if (idx === ci) {
-      var left = Math.max(0, G.roundEndsAt - Date.now());
-      var speed = Math.round(50 * left / (G.timePer * 1000));
+      var speed = Math.round(50 * G.mainLeftMs / (G.timePer * 1000));
       G.streaks[side]++;
       var streakBonus = G.streaks[side] >= 3 ? 25 : 0;
       var pts = 100 + speed + streakBonus;
@@ -340,33 +392,48 @@
       G.locked[side] = true;
       G.roundPoints[side] = 0;
       snd('salah');
-      if (G.phase === 'answer') {
-        var other = 1 - side;
-        G.phase = 'steal';
-        G.turn = other;
-        G.roundNote = teamName(side) + ' salah dan terkunci. ' + teamName(other) + ' boleh mencuri!';
-        renderPanels();
-        if (G.mode === 'solo') scheduleBotAnswer(900 + Math.random() * 900);
-      } else {
-        G.roundNote = 'Keduanya salah — tidak ada poin di ronde ini.';
-        showReveal();
-      }
+      failTurn(side, 'salah');
     }
+  }
+  function failTurn(side, sebab) {
+    clearInterval(G.answerTimerH);
+    var other = 1 - side;
+    if (!G.locked[other]) {
+      G.phase = 'rebut';
+      G.turn = null;
+      G.roundNote = teamName(side) + ' ' + sebab + ' dan terkunci untuk soal ini. ' +
+        teamName(other) + ' boleh REBUT — timer utama lanjut dari ' +
+        fmtDetik(G.mainLeftMs) + ' detik.';
+      toast(G.roundNote);
+      renderPanels();
+      resumeMainTimer();
+      if (G.mode === 'solo' && other === 1) scheduleBotRebut();
+    } else {
+      G.roundNote = 'Keduanya gagal — tidak ada poin di ronde ini.';
+      showReveal();
+    }
+  }
+  function onAnswerTimeout() {
+    if (!G || G.phase !== 'answer') return;
+    var side = G.turn;
+    if (!G.log) G.log = [];
+    G.log.push({ round: G.round, qid: curQ().id, actor: side, chosen: null, time_left_ms: G.mainLeftMs });
+    G.streaks[side] = 0;
+    G.locked[side] = true;
+    snd('salah');
+    failTurn(side, 'kehabisan waktu menjawab');
   }
   function onTimeout() {
     if (window.DUEL_ONLINE && window.DUEL_ONLINE.active) return;
     if (!G || G.phase === 'reveal') return;
     stopTimers();
-    if (G.phase === 'answer' || G.phase === 'steal') {
-      if (!G.log) G.log = [];
-      G.log.push({ round: G.round, qid: curQ().id, actor: G.turn, chosen: null, time_left_ms: 0 });
-    }
-    if (G.phase === 'rebut') G.roundNote = 'Waktu habis — tidak ada yang merebut. Tidak ada poin.';
-    else G.roundNote = 'Waktu habis saat ' + teamName(G.turn) + ' berpikir. Tidak ada poin tambahan.';
+    if (G.phase !== 'rebut') return;
+    G.roundNote = 'Waktu habis — tidak ada jawaban benar. Tidak ada poin.';
     showReveal();
   }
   function showReveal() {
     stopTimers();
+    hideAnswerCountdown();
     G.phase = 'reveal';
     var q = curQ();
     var ci = correctIndex(q);
@@ -409,10 +476,7 @@
   function scheduleBotRebut() {
     clearBotTimers();
     G.botRebutH = setTimeout(function () {
-      if (G && G.phase === 'rebut') {
-        onRebut(1);
-        scheduleBotAnswer(900 + Math.random() * 800);
-      }
+      if (G && G.phase === 'rebut' && !G.locked[1]) onRebut(1);
     }, 2000 + Math.random() * 4000);
   }
   function scheduleBotAnswer(delay) {

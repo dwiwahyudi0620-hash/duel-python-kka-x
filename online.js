@@ -31,7 +31,7 @@
     var dir = p.slice(0, p.lastIndexOf('/'));
     return (dir === '/' ? '' : dir);
   })();
-  var API_PUBLIC = 'http://askala44.sman2mojokerto.sch.id:8826';
+  var API_PUBLIC = 'https://pakwi.my.id/duel';
   var API_BASES = [PATH_PREFIX, API_PUBLIC, 'http://100.104.134.77:8826'];
   var API_BASE = ''; // basis aktif; diisi api() setelah ada basis yang berhasil
   var ONLINE = false, ME = null, TOKEN = null, P2AUTH = null;
